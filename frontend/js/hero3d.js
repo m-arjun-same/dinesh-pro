@@ -52,6 +52,8 @@ new GLTFLoader().load('frontend/assets/models/dragon.glb', (gltf) => {
     action.play();
     mixer.timeScale = 0.5; // half speed, like Dinesh_1
   }
+}, undefined, (err) => {
+  console.error('Dragon failed to load:', err);
 });
 
 let pilotActive = false;
