@@ -1,1 +1,320 @@
-{"data": {"projects": [{"id": "dinesh-imperium", "slug": "imperium", "title": "IMPERIUM", "description": "Local AI agent for career and productivity.", "awards": null, "link": "/Dinesh_1/my-skills/projects/imperium/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/imperium.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/imperium.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/imperium.jpg", "width": 1280, "height": 800, "alt": "IMPERIUM"}]}, {"id": "dinesh-keymind", "slug": "keymind", "title": "KeyMind", "description": "Web application by Dinesh Kumar.", "awards": null, "link": "/Dinesh_1/my-skills/projects/keymind/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/keymind.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/keymind.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/keymind.jpg", "width": 1280, "height": 800, "alt": "KeyMind"}]}, {"id": "dinesh-auction-space", "slug": "auction-space", "title": "Auction Space", "description": "Online auction platform.", "awards": null, "link": "/Dinesh_1/my-skills/projects/auction-space/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/auction-space.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/auction-space.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/auction-space.jpg", "width": 1280, "height": 800, "alt": "Auction Space"}]}, {"id": "dinesh-super", "slug": "super", "title": "Super", "description": "AI-assisted software development portfolio \u2014 full-stack applications and backend engineering, built with AI.", "awards": null, "link": "https://github.com/dineshmerugu06/super", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/super.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/super.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/super.jpg", "width": 1280, "height": 800, "alt": "Super"}]}, {"id": "dinesh-sreeka-interiors", "slug": "sreeka-interiors", "title": "Sreeka Interiors", "description": "Website for Sreeka Interiors, Hyderabad interior design.", "awards": null, "link": "/Dinesh_1/my-skills/projects/sreeka-interiors/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/sreeka-interiors.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/sreeka-interiors.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/sreeka-interiors.jpg", "width": 1280, "height": 800, "alt": "Sreeka Interiors", "video": {"thumbnailUrl": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/sreeka-interiors.jpg", "mp4High": "/Merugu-Dinesh-kumar/frontend/assets/videos/projects/05.mp4", "width": 1280, "height": 800}}]}, {"id": "dinesh-photography", "slug": "photography", "title": "Photography", "description": "Photography portfolio.", "awards": null, "link": "/Dinesh_1/my-skills/projects/photography/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/photography.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/photography.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/photography.jpg", "width": 1280, "height": 800, "alt": "Photography", "video": {"thumbnailUrl": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/photography.jpg", "mp4High": "/Merugu-Dinesh-kumar/frontend/assets/videos/projects/06.mp4", "width": 1280, "height": 800}}]}], "home": {"featured": [{"id": "dinesh-keymind", "slug": "keymind", "title": "KeyMind", "description": "Web application by Dinesh Kumar.", "awards": null, "link": "/Dinesh_1/my-skills/projects/keymind/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/keymind.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/keymind.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/keymind.jpg", "width": 1280, "height": 800, "alt": "KeyMind", "video": {"thumbnailUrl": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/keymind.jpg", "mp4High": "/Merugu-Dinesh-kumar/frontend/assets/videos/projects/02.mp4", "width": 1280, "height": 800}}]}, {"id": "dinesh-auction-space", "slug": "auction-space", "title": "Auction Space", "description": "Online auction platform.", "awards": null, "link": "/Dinesh_1/my-skills/projects/auction-space/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/auction-space.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/auction-space.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/auction-space.jpg", "width": 1280, "height": 800, "alt": "Auction Space", "video": {"thumbnailUrl": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/auction-space.jpg", "mp4High": "/Merugu-Dinesh-kumar/frontend/assets/videos/projects/03.mp4", "width": 1280, "height": 800}}]}, {"id": "dinesh-super", "slug": "super", "title": "Super", "description": "Live bus tracking for college transport.", "awards": null, "link": "/Dinesh_1/my-skills/projects/super/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/super.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/super.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/super.jpg", "width": 1280, "height": 800, "alt": "Super", "video": {"thumbnailUrl": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/super.jpg", "width": 1280, "height": 800}}]}, {"id": "dinesh-sreeka-interiors", "slug": "sreeka-interiors", "title": "Sreeka Interiors", "description": "Website for Sreeka Interiors, Hyderabad interior design.", "awards": null, "link": "/Dinesh_1/my-skills/projects/sreeka-interiors/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/sreeka-interiors.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/sreeka-interiors.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/sreeka-interiors.jpg", "width": 1280, "height": 800, "alt": "Sreeka Interiors", "video": {"thumbnailUrl": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/sreeka-interiors.jpg", "mp4High": "/Merugu-Dinesh-kumar/frontend/assets/videos/projects/05.mp4", "width": 1280, "height": 800}}]}, {"id": "dinesh-photography", "slug": "photography", "title": "Photography", "description": "Photography portfolio.", "awards": null, "link": "/Dinesh_1/my-skills/projects/photography/", "outlined": false, "tags": [], "media": [{"tile": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/photography.jpg", "small": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/photography.jpg", "card": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/photography.jpg", "width": 1280, "height": 800, "alt": "Photography", "video": {"thumbnailUrl": "/Merugu-Dinesh-kumar/frontend/assets/images/projects/photography.jpg", "mp4High": "/Merugu-Dinesh-kumar/frontend/assets/videos/projects/06.mp4", "width": 1280, "height": 800}}]}]}, "_site": {"faviconMetaTags": [], "globalSeo": {"siteName": "Dinesh Kumar", "titleSuffix": "", "twitterCard": "summary_large_image", "facebookPageUrl": null, "fallbackSeo": {"title": "Dinesh Kumar", "description": "Freelance frontend developer. I build websites with AI.", "twitterCard": "summary_large_image", "image": {"url": "/Dinesh_1/images/profile.jpg"}}}, "noIndex": false}}}
+{
+ "data": {
+  "projects": [
+   {
+    "id": "dinesh-whisk-wren",
+    "slug": "whisk-wren",
+    "title": "Whisk & Wren",
+    "description": "Home baker & cake artist in Willowfield \u2014 custom cakes, cupcakes and treat boxes, baked from the little Bake Shed on Honey Lane.",
+    "awards": null,
+    "link": "https://m-arjun-same.github.io/whisk-and-wren/",
+    "outlined": false,
+    "tags": [],
+    "media": [
+     {
+      "tile": "/dinesh-pro/frontend/assets/images/projects/whisk-wren.jpg",
+      "small": "/dinesh-pro/frontend/assets/images/projects/whisk-wren.jpg",
+      "card": "/dinesh-pro/frontend/assets/images/projects/whisk-wren.jpg",
+      "width": 1280,
+      "height": 700,
+      "alt": "Whisk & Wren"
+     }
+    ]
+   },
+   {
+    "id": "dinesh-biscuit-bramble",
+    "slug": "biscuit-bramble",
+    "title": "Biscuit & Bramble",
+    "description": "Dog grooming with elegance in Bramblewood \u2014 studio grooms and mobile grooming at your front door, since 2021.",
+    "awards": null,
+    "link": "https://m-arjun-same.github.io/biscuit-bramble-grooming/",
+    "outlined": false,
+    "tags": [],
+    "media": [
+     {
+      "tile": "/dinesh-pro/frontend/assets/images/projects/biscuit-bramble.jpg",
+      "small": "/dinesh-pro/frontend/assets/images/projects/biscuit-bramble.jpg",
+      "card": "/dinesh-pro/frontend/assets/images/projects/biscuit-bramble.jpg",
+      "width": 1280,
+      "height": 700,
+      "alt": "Biscuit & Bramble"
+     }
+    ]
+   },
+   {
+    "id": "dinesh-foxglove-ember",
+    "slug": "foxglove-ember",
+    "title": "Foxglove & Ember",
+    "description": "A little house with really good coffee \u2014 fresh-baked, made-to-order breakfast in a 1920s cottage in Foxglove Hollow.",
+    "awards": null,
+    "link": "https://m-arjun-same.github.io/first-light-cottage-redmond/",
+    "outlined": false,
+    "tags": [],
+    "media": [
+     {
+      "tile": "/dinesh-pro/frontend/assets/images/projects/foxglove-ember.jpg",
+      "small": "/dinesh-pro/frontend/assets/images/projects/foxglove-ember.jpg",
+      "card": "/dinesh-pro/frontend/assets/images/projects/foxglove-ember.jpg",
+      "width": 1280,
+      "height": 700,
+      "alt": "Foxglove & Ember"
+     }
+    ]
+   },
+   {
+    "id": "dinesh-kapiloka",
+    "slug": "kapiloka",
+    "title": "Kapiloka",
+    "description": "Filter coffee the way it has always been made \u2014 a tiny station-side coffee house at Alder Street, Vayora. Rated 4.9, open 7 AM to 11 PM.",
+    "awards": null,
+    "link": "https://m-arjun-same.github.io/kapiloka-coffee/",
+    "outlined": false,
+    "tags": [],
+    "media": [
+     {
+      "tile": "/dinesh-pro/frontend/assets/images/projects/kapiloka.jpg",
+      "small": "/dinesh-pro/frontend/assets/images/projects/kapiloka.jpg",
+      "card": "/dinesh-pro/frontend/assets/images/projects/kapiloka.jpg",
+      "width": 1280,
+      "height": 700,
+      "alt": "Kapiloka"
+     }
+    ]
+   },
+   {
+    "id": "dinesh-stoneforge",
+    "slug": "stoneforge",
+    "title": "Stoneforge",
+    "description": "Builders & architects in Bengaluru \u2014 \u2018We raise landmarks\u2019: villas and homes framed around the trees and courtyards already standing.",
+    "awards": null,
+    "link": "https://m-arjun-same.github.io/stoneforge-construction/",
+    "outlined": false,
+    "tags": [],
+    "media": [
+     {
+      "tile": "/dinesh-pro/frontend/assets/images/projects/stoneforge.jpg",
+      "small": "/dinesh-pro/frontend/assets/images/projects/stoneforge.jpg",
+      "card": "/dinesh-pro/frontend/assets/images/projects/stoneforge.jpg",
+      "width": 1280,
+      "height": 700,
+      "alt": "Stoneforge"
+     }
+    ]
+   },
+   {
+    "id": "dinesh-velvet-crumb",
+    "slug": "velvet-crumb",
+    "title": "The Velvet Crumb",
+    "description": "Home baker June Marlowe in Marigold Falls \u2014 custom cakes made to order: choco drip bentos, velvet heart cakes and cupcakes. Every cake starts as a DM.",
+    "awards": null,
+    "link": "https://m-arjun-same.github.io/velvet-crumb/",
+    "outlined": false,
+    "tags": [],
+    "media": [
+     {
+      "tile": "/dinesh-pro/frontend/assets/images/projects/velvet-crumb.jpg",
+      "small": "/dinesh-pro/frontend/assets/images/projects/velvet-crumb.jpg",
+      "card": "/dinesh-pro/frontend/assets/images/projects/velvet-crumb.jpg",
+      "width": 1280,
+      "height": 700,
+      "alt": "The Velvet Crumb"
+     }
+    ]
+   },
+   {
+    "id": "dinesh-photography",
+    "slug": "photography",
+    "title": "Photography",
+    "description": "Photography portfolio.",
+    "awards": null,
+    "link": "/Dinesh_1/my-skills/projects/photography/",
+    "outlined": false,
+    "tags": [],
+    "media": [
+     {
+      "tile": "/dinesh-pro/frontend/assets/images/projects/photography.jpg",
+      "small": "/dinesh-pro/frontend/assets/images/projects/photography.jpg",
+      "card": "/dinesh-pro/frontend/assets/images/projects/photography.jpg",
+      "width": 1280,
+      "height": 800,
+      "alt": "Photography",
+      "video": {
+       "thumbnailUrl": "/dinesh-pro/frontend/assets/images/projects/photography.jpg",
+       "mp4High": "/dinesh-pro/frontend/assets/videos/projects/06.mp4",
+       "width": 1280,
+       "height": 800
+      }
+     }
+    ]
+   }
+  ],
+  "home": {
+   "featured": [
+    {
+     "id": "dinesh-whisk-wren",
+     "slug": "whisk-wren",
+     "title": "Whisk & Wren",
+     "description": "Home baker & cake artist in Willowfield \u2014 custom cakes, cupcakes and treat boxes, baked from the little Bake Shed on Honey Lane.",
+     "awards": null,
+     "link": "https://m-arjun-same.github.io/whisk-and-wren/",
+     "outlined": false,
+     "tags": [],
+     "media": [
+      {
+       "tile": "/dinesh-pro/frontend/assets/images/projects/whisk-wren.jpg",
+       "small": "/dinesh-pro/frontend/assets/images/projects/whisk-wren.jpg",
+       "card": "/dinesh-pro/frontend/assets/images/projects/whisk-wren.jpg",
+       "width": 1280,
+       "height": 700,
+       "alt": "Whisk & Wren"
+      }
+     ]
+    },
+    {
+     "id": "dinesh-biscuit-bramble",
+     "slug": "biscuit-bramble",
+     "title": "Biscuit & Bramble",
+     "description": "Dog grooming with elegance in Bramblewood \u2014 studio grooms and mobile grooming at your front door, since 2021.",
+     "awards": null,
+     "link": "https://m-arjun-same.github.io/biscuit-bramble-grooming/",
+     "outlined": false,
+     "tags": [],
+     "media": [
+      {
+       "tile": "/dinesh-pro/frontend/assets/images/projects/biscuit-bramble.jpg",
+       "small": "/dinesh-pro/frontend/assets/images/projects/biscuit-bramble.jpg",
+       "card": "/dinesh-pro/frontend/assets/images/projects/biscuit-bramble.jpg",
+       "width": 1280,
+       "height": 700,
+       "alt": "Biscuit & Bramble"
+      }
+     ]
+    },
+    {
+     "id": "dinesh-foxglove-ember",
+     "slug": "foxglove-ember",
+     "title": "Foxglove & Ember",
+     "description": "A little house with really good coffee \u2014 fresh-baked, made-to-order breakfast in a 1920s cottage in Foxglove Hollow.",
+     "awards": null,
+     "link": "https://m-arjun-same.github.io/first-light-cottage-redmond/",
+     "outlined": false,
+     "tags": [],
+     "media": [
+      {
+       "tile": "/dinesh-pro/frontend/assets/images/projects/foxglove-ember.jpg",
+       "small": "/dinesh-pro/frontend/assets/images/projects/foxglove-ember.jpg",
+       "card": "/dinesh-pro/frontend/assets/images/projects/foxglove-ember.jpg",
+       "width": 1280,
+       "height": 700,
+       "alt": "Foxglove & Ember"
+      }
+     ]
+    },
+    {
+     "id": "dinesh-kapiloka",
+     "slug": "kapiloka",
+     "title": "Kapiloka",
+     "description": "Filter coffee the way it has always been made \u2014 a tiny station-side coffee house at Alder Street, Vayora. Rated 4.9, open 7 AM to 11 PM.",
+     "awards": null,
+     "link": "https://m-arjun-same.github.io/kapiloka-coffee/",
+     "outlined": false,
+     "tags": [],
+     "media": [
+      {
+       "tile": "/dinesh-pro/frontend/assets/images/projects/kapiloka.jpg",
+       "small": "/dinesh-pro/frontend/assets/images/projects/kapiloka.jpg",
+       "card": "/dinesh-pro/frontend/assets/images/projects/kapiloka.jpg",
+       "width": 1280,
+       "height": 700,
+       "alt": "Kapiloka"
+      }
+     ]
+    },
+    {
+     "id": "dinesh-stoneforge",
+     "slug": "stoneforge",
+     "title": "Stoneforge",
+     "description": "Builders & architects in Bengaluru \u2014 \u2018We raise landmarks\u2019: villas and homes framed around the trees and courtyards already standing.",
+     "awards": null,
+     "link": "https://m-arjun-same.github.io/stoneforge-construction/",
+     "outlined": false,
+     "tags": [],
+     "media": [
+      {
+       "tile": "/dinesh-pro/frontend/assets/images/projects/stoneforge.jpg",
+       "small": "/dinesh-pro/frontend/assets/images/projects/stoneforge.jpg",
+       "card": "/dinesh-pro/frontend/assets/images/projects/stoneforge.jpg",
+       "width": 1280,
+       "height": 700,
+       "alt": "Stoneforge"
+      }
+     ]
+    },
+    {
+     "id": "dinesh-velvet-crumb",
+     "slug": "velvet-crumb",
+     "title": "The Velvet Crumb",
+     "description": "Home baker June Marlowe in Marigold Falls \u2014 custom cakes made to order: choco drip bentos, velvet heart cakes and cupcakes. Every cake starts as a DM.",
+     "awards": null,
+     "link": "https://m-arjun-same.github.io/velvet-crumb/",
+     "outlined": false,
+     "tags": [],
+     "media": [
+      {
+       "tile": "/dinesh-pro/frontend/assets/images/projects/velvet-crumb.jpg",
+       "small": "/dinesh-pro/frontend/assets/images/projects/velvet-crumb.jpg",
+       "card": "/dinesh-pro/frontend/assets/images/projects/velvet-crumb.jpg",
+       "width": 1280,
+       "height": 700,
+       "alt": "The Velvet Crumb"
+      }
+     ]
+    },
+    {
+     "id": "dinesh-photography",
+     "slug": "photography",
+     "title": "Photography",
+     "description": "Photography portfolio.",
+     "awards": null,
+     "link": "/Dinesh_1/my-skills/projects/photography/",
+     "outlined": false,
+     "tags": [],
+     "media": [
+      {
+       "tile": "/dinesh-pro/frontend/assets/images/projects/photography.jpg",
+       "small": "/dinesh-pro/frontend/assets/images/projects/photography.jpg",
+       "card": "/dinesh-pro/frontend/assets/images/projects/photography.jpg",
+       "width": 1280,
+       "height": 800,
+       "alt": "Photography",
+       "video": {
+        "thumbnailUrl": "/dinesh-pro/frontend/assets/images/projects/photography.jpg",
+        "mp4High": "/dinesh-pro/frontend/assets/videos/projects/06.mp4",
+        "width": 1280,
+        "height": 800
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "_site": {
+   "faviconMetaTags": [],
+   "globalSeo": {
+    "siteName": "Dinesh Kumar",
+    "titleSuffix": "",
+    "twitterCard": "summary_large_image",
+    "facebookPageUrl": null,
+    "fallbackSeo": {
+     "title": "Dinesh Kumar",
+     "description": "Freelance frontend developer. I build websites with AI.",
+     "twitterCard": "summary_large_image",
+     "image": {
+      "url": "/Dinesh_1/images/profile.jpg"
+     }
+    }
+   },
+   "noIndex": false
+  }
+ }
+}
