@@ -6,14 +6,11 @@
 <title>Dinesh Kumar — Frontend Developer</title>
 <meta name="description" content="Dinesh Kumar — frontend developer. React, Next.js, Three.js. Portfolio 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23d9381e'/%3E%3Crect x='3' y='2' width='2' height='4' fill='%23fff'/%3E%3Crect x='2' y='3' width='4' height='2' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="frontend/css/landing-page.css?v=1">
+<link rel="stylesheet" href="frontend/css/landing-page.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap">
 
-<script type="importmap">
-{"imports":{"three":"./frontend/js/vendor/three.module.js","three/addons/":"./frontend/js/vendor/addons/"}}
-</script>
 </head>
 <body>
 
@@ -25,36 +22,34 @@
 
 
 
-<header class="hud-top">
-  <a class="brand" href="#top">
-    <span class="brand-mark"><svg viewBox="0 0 8 8"><rect x="3" y="1" width="2" height="6" fill="#fff"/><rect x="1" y="3" width="6" height="2" fill="#fff"/></svg></span>
-    <span class="brand-word">DineshKumar<sup>®</sup></span>
-  </a>
-  <nav class="pills">
-    <a class="pill" href="projects/">Project</a>
-    <a class="pill pill-hot" href="#contact">Start&nbsp;a&nbsp;Project</a>
-    <span class="pct"><span class="n">0</span>%</span>
+<header class="hud-top hx-hud">
+  <a class="hx-brand" href="#top">MIND CURATOR STUDIO</a>
+  <nav class="hx-nav">
+    <a href="#top">Home</a>
+    <a href="#summary">About</a>
+    <a href="#contact">Contact</a>
   </nav>
+  <button class="hx-toggle" id="hxToggle" aria-label="Toggle hero theme"><span class="hx-knob"></span></button>
 </header>
 
 <!-- ══════════ 1 · WELCOME ══════════ -->
-<section class="w-welcome" id="top">
-  <canvas id="dragon-canvas"></canvas>
-  <div class="w-ver">V_ 2026</div>
-  <h2 class="w-head">
-    <span class="l">Master</span>
-    <span class="l">Your</span>
-    <span class="l inc">Craft
-      <small class="built">Built with obsession,<br><a href="projects/">not templates</a>.</small>
-    </span>
-  </h2>
-  <a class="w-card" href="projects/" data-name="Projects" aria-label="Projects">
-    <span class="video-wrap"><video muted autoplay playsinline loop preload="auto"><source src="frontend/assets/videos/projects-link.webm" type="video/webm"><source src="frontend/assets/videos/projects-link.mp4" type="video/mp4"></video></span>
-  </a>
-  <h1 class="w-giant" aria-label="Dinesh Kumar"><span>Dinesh Kumar</span></h1>
-  <p class="w-sub s1">FOR WEBSITES THAT FEEL ALIVE</p>
-  <p class="w-sub s2">FAST.&nbsp;SHARP.&nbsp;VERIFIED.</p>
+<section class="w-welcome hero-x" id="top">
+  <h1 class="hx-giant" aria-label="Mind Curator Studio">
+    <span class="hx-l1">MIND CURATOR</span>
+    <span class="hx-l2">STUDIO</span>
+  </h1>
+  <img class="hx-char" src="frontend/assets/images/hero-character.png" alt="Mind Curator Studio — the curator in a black suit" fetchpriority="high">
+  <p class="hx-tag hx-left">Websites That Own The Screen</p>
+  <p class="hx-tag hx-right">Presented By: MindCurator Studio</p>
+  <div class="hx-social">
+    <a href="https://www.instagram.com/dinesh.kumar_i" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.5l.5-3.5h-3V9a1 1 0 0 1 1-1Z"/></svg></a>
+  </div>
+  <a class="hx-site" href="https://www.mindcuratorstudio.com" target="_blank" rel="noopener">www.mindcuratorstudio.com</a>
 </section>
+<script>
+document.getElementById('hxToggle').addEventListener('click',function(){document.body.classList.toggle('hx-light');this.classList.toggle('on')});
+</script>
 
 <!-- ══════════ 2 · TRANSITION ══════════ -->
 <section class="w-transition">
@@ -355,7 +350,6 @@
 <script src="frontend/js/sections.js"></script>
 <script src="frontend/js/storm.js"></script>
 <script src="frontend/js/footer.js?v=2"></script>
-<script type="module" src="frontend/js/hero3d.js"></script>
 <script src="frontend/js/liquid-engine.js"></script>
 <script src="frontend/js/rfp-sculpture.js"></script>
   <script src="frontend/js/water-ripple.js"></script>

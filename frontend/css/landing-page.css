@@ -1719,3 +1719,50 @@ html.overdrive .od-toast{background:#35e0ff;color:#04222e}
   padding: 0 24px;
   line-height: 1.6;
 }
+
+/* ═══════ HERO-X — Drama Owns reference rebuild (2026-12-03) ═══════ */
+@font-face{font-family:'Anton';src:url('../assets/fonts/Anton.ttf') format('truetype');font-display:swap}
+.hx-hud{align-items:center;padding:26px 34px}
+.hx-brand{font-family:'Anton',sans-serif;font-size:21px;letter-spacing:.05em;color:#fff;text-decoration:none;text-transform:uppercase}
+.hx-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:56px}
+.hx-nav a{color:#fff;text-decoration:none;font-size:16px;font-weight:500;letter-spacing:.01em}
+.hx-nav a:hover{opacity:.65}
+.hx-toggle{margin-left:auto;width:58px;height:31px;border-radius:999px;background:#fff;border:none;cursor:pointer;position:relative;box-shadow:0 0 18px rgba(255,255,255,.45);flex:none}
+.hx-toggle .hx-knob{position:absolute;top:3px;right:3px;width:25px;height:25px;border-radius:50%;background:#0a0a0a;transition:all .3s}
+.hx-toggle.on .hx-knob{right:30px}
+.hero-x{background:#000!important;min-height:100svh}
+.hx-giant{position:absolute;left:0;right:0;top:23.5%;z-index:1;margin:0;text-align:center;font-family:'Anton',sans-serif;color:#fff;text-transform:uppercase;line-height:.94;pointer-events:none}
+.hx-giant .hx-l1{display:block;font-size:12.6vw;letter-spacing:.005em;text-shadow:0 0 42px rgba(255,255,255,.38)}
+.hx-giant .hx-l2{display:block;font-size:12.6vw;letter-spacing:.22em;margin-left:.22em;text-shadow:0 0 42px rgba(255,255,255,.38)}
+.hx-char{position:absolute;left:57%;bottom:0;transform:translateX(-50%);height:97%;z-index:2;pointer-events:none;filter:drop-shadow(0 0 26px rgba(0,0,0,.9))}
+.hx-tag{position:absolute;top:67%;z-index:3;color:#fff;font-size:15.5px;font-weight:500;margin:0}
+.hx-left{left:3.2%}
+.hx-right{right:3.2%}
+.hx-social{position:absolute;left:2.6%;bottom:4.5%;z-index:3;display:flex;gap:10px}
+.hx-social a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .25s}
+.hx-social a:hover{background:rgba(255,255,255,.3)}
+.hx-social svg{width:17px;height:17px}
+.hx-site{position:absolute;right:2.6%;bottom:5.2%;z-index:3;color:#fff;font-size:14.5px;font-weight:500;text-decoration:none}
+.hx-site:hover{opacity:.7}
+/* light mode via toggle */
+body.hx-light .hero-x{background:#ececec!important}
+body.hx-light .hx-giant{color:#0d0d0d;text-shadow:none}
+body.hx-light .hx-tag,body.hx-light .hx-site{color:#0d0d0d}
+body.hx-light .hx-brand,body.hx-light .hx-nav a{color:#0d0d0d}
+body.hx-light .hx-social a{background:rgba(0,0,0,.12);color:#0d0d0d}
+body.hx-light .hx-toggle{background:#0d0d0d;box-shadow:0 0 14px rgba(0,0,0,.3)}
+body.hx-light .hx-toggle .hx-knob{background:#fff}
+@media (max-width:760px){
+  .hx-hud{padding:18px 16px}
+  .hx-brand{font-size:15px}
+  .hx-nav{gap:20px}
+  .hx-nav a{font-size:13.5px}
+  .hx-toggle{width:48px;height:26px}
+  .hx-toggle .hx-knob{width:20px;height:20px}
+  .hx-toggle.on .hx-knob{right:25px}
+  .hx-giant{top:24%}
+  .hx-giant .hx-l1,.hx-giant .hx-l2{font-size:13.5vw}
+  .hx-char{height:78%}
+  .hx-tag{top:auto;bottom:12.5%;font-size:12px}
+  .hx-site{font-size:12px}
+}
