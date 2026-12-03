@@ -12,14 +12,14 @@
   addEventListener('pointerdown', () => { unlocked = true; }, { once: true });
   document.addEventListener('click', e => {
     if (!unlocked) return;
-    if (e.target.closest('a[href], button, [role="button"]')) sound('frontend/assets/audio/click.mp3', .3);
+    if (e.target.closest('a[href], button, [role="button"]')) sound('frontend/assets/audio/click.wav', .3);
   });
   const seen = new WeakSet();
   const io = new IntersectionObserver(es => {
     es.forEach(en => {
       if (en.isIntersecting && !seen.has(en.target)) {
         seen.add(en.target);
-        if (unlocked) sound('frontend/assets/audio/whoosh.mp3', .4);
+        if (unlocked) sound('frontend/assets/audio/whoosh.wav', .4);
       }
     });
   }, { threshold: .3 });

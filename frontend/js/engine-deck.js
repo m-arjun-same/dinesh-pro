@@ -9,9 +9,10 @@ const PROJECTS = ['whisk-wren', 'biscuit-bramble', 'foxglove-ember', 'kapiloka',
 const IMG = s => `frontend/assets/images/projects/${s}.jpg`;
 
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
 catch (e) { wrap.querySelector('.deck-fallback').hidden = false; canvas.remove(); throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(34, 2, .1, 50); camera.position.set(0, 0, 9.5);
