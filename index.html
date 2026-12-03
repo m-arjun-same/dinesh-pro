@@ -3,24 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dinesh Kumar — Frontend Developer</title>
-<meta name="description" content="Dinesh Kumar — frontend developer. React, Next.js, Three.js. Portfolio 2026.">
+<title>Dinesh Kumar — Mind Curator Studio</title>
+<meta name="description" content="Dinesh Kumar — frontend developer & Mind Curator Studio. Websites that sell: 3D, animated, verified live before delivery.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23d9381e'/%3E%3Crect x='3' y='2' width='2' height='4' fill='%23fff'/%3E%3Crect x='2' y='3' width='4' height='2' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="frontend/css/landing-page.css?v=2">
+<link rel="stylesheet" href="frontend/css/landing2.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap">
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<script type="importmap">
+{"imports":{"three":"./frontend/js/vendor/three.module.js","three/addons/":"./frontend/js/vendor/addons/"}}
+</script>
 </head>
 <body>
 
 <div class="loader"><div class="mark">DINESH&nbsp;KUMAR&nbsp;—&nbsp;LOADING</div></div>
-<div class="cursor"></div>
-<div class="cursor-ring"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="topbar" aria-hidden="true"><span></span></div>
-
-
 
 <header class="hud-top hx-hud">
   <a class="hx-brand" href="#top">MIND CURATOR STUDIO</a>
@@ -29,330 +25,119 @@
     <a href="#summary">About</a>
     <a href="#contact">Contact</a>
   </nav>
-  <button class="hx-toggle" id="hxToggle" aria-label="Toggle hero theme"><span class="hx-knob"></span></button>
+  <button class="hx-toggle" id="hxToggle" aria-label="Toggle theme"><span class="hx-knob"></span></button>
 </header>
 
-<!-- ══════════ 1 · WELCOME ══════════ -->
-<section class="w-welcome hero-x" id="top">
-  <h1 class="hx-giant" aria-label="Mind Curator Studio">
-    <span class="hx-l1">MIND CURATOR</span>
-    <span class="hx-l2">STUDIO</span>
-  </h1>
-  <img class="hx-char" src="frontend/assets/images/hero-character.png" alt="Mind Curator Studio — the curator in a black suit" fetchpriority="high">
-  <p class="hx-tag hx-left">Websites That Own The Screen</p>
-  <p class="hx-tag hx-right">Presented By: MindCurator Studio</p>
-  <div class="hx-social">
-    <a href="https://www.instagram.com/dinesh.kumar_i" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
-    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.5l.5-3.5h-3V9a1 1 0 0 1 1-1Z"/></svg></a>
-  </div>
-  <a class="hx-site" href="https://www.mindcuratorstudio.com" target="_blank" rel="noopener">www.mindcuratorstudio.com</a>
-</section>
-<script>
-document.getElementById('hxToggle').addEventListener('click',function(){document.body.classList.toggle('hx-light');this.classList.toggle('on')});
-</script>
+<!-- fixed 3D stage: the curator character lives here for the whole page -->
+<canvas id="stage3d" aria-hidden="true"></canvas>
+<img id="stageLite" src="frontend/assets/images/lite/hero-desk.webp" alt="" hidden>
 
-<!-- ══════════ 2 · TRANSITION ══════════ -->
-<section class="w-transition">
-  <div class="t-progress"><span></span></div>
-  <div class="t-stage">
-    <p class="t-ph" data-split>Focus</p>
-    <p class="t-ph" data-split>Keep Scrolling</p>
-    <p class="t-ph" data-split>The Craft Awakened</p>
-  </div>
-</section>
+<main id="top">
 
-<!-- ══════════ 3 · JOURNEY CHAPTER (pinned) ══════════ -->
-<section class="s-journey">
-  <canvas id="storm"></canvas>
-  <div class="ch-title"><span id="scramble">THE JOURNEY</span></div>
-  <div class="journey-track" id="journeyTrack">
-    <svg class="j-path" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
-      <path id="jPath" d="M80 170 Q 280 90 500 150 T 920 120" fill="none"/>
-    </svg>
-    <div class="j-stages">
-      <div class="j-stage is-active" data-s="0" style="--sx:8%">
-        <p class="j-kicker">01 · School</p>
-        <h3>Bapiji High School</h3>
-        <p class="j-score">8.8 GPA</p>
-        <p class="j-note">Where it all started.</p>
-      </div>
-      <div class="j-stage" data-s="1" style="--sx:36%">
-        <p class="j-kicker">02 · Intermediate</p>
-        <h3>Sri Gayatri Junior College</h3>
-        <p class="j-score">91.8%</p>
-        <p class="j-note">The grind years.</p>
-      </div>
-      <div class="j-stage" data-s="2" style="--sx:64%">
-        <p class="j-kicker">03 · Bachelor's</p>
-        <h3>BSc Computer Science</h3>
-        <p class="j-sub">Prathibha Degree College</p>
-        <p class="j-score">8.7 CGPA</p>
-        <p class="j-note">Where code began.</p>
-      </div>
-      <div class="j-stage" data-s="3" style="--sx:92%">
-        <p class="j-kicker">04 · Master's</p>
-        <h3>MCA · Loyola Academy</h3>
-        <p class="j-score">9.48 CGPA · Class of 2026</p>
-        <p class="j-note">The builder emerges.</p>
+  <!-- ══════ HERO ══════ -->
+  <section class="sec hero">
+    <div class="hero-ink ink-left">
+      <p class="eyebrow">Dinesh Kumar — Frontend Developer</p>
+      <h1 class="h-giant">Websites<br>that <em>sell.</em></h1>
+      <p class="type-text hero-intro">I build cinematic, animated websites for businesses that want to be remembered — designed, engineered and verified live on phone and desktop before you ever see them.</p>
+      <div class="hero-cta">
+        <a class="btn-solid" href="projects/">See the work</a>
+        <a class="btn-ghost" href="#contact">Start a project</a>
       </div>
     </div>
-    <div class="j-char" id="jChar">
-      <svg viewBox="0 0 120 170" aria-hidden="true">
-        <g opacity=".28" transform="translate(6,7)">
-          <circle cx="60" cy="38" r="17" fill="#000"/>
-          <rect x="42" y="58" width="36" height="52" rx="6" fill="#000"/>
-        </g>
-        <rect x="46" y="106" width="13" height="42" rx="4" fill="#233038"/>
-        <rect x="61" y="106" width="13" height="42" rx="4" fill="#2c3d47"/>
-        <rect x="30" y="64" width="12" height="34" rx="6" fill="#e8e2d4" transform="rotate(12 36 64)"/>
-        <rect x="78" y="64" width="12" height="34" rx="6" fill="#e8e2d4" transform="rotate(-18 84 64)"/>
-        <rect x="42" y="58" width="36" height="52" rx="6" fill="#f4f1ea"/>
-        <rect x="42" y="58" width="36" height="52" rx="6" fill="none" stroke="#d8d2c4" stroke-width="1.5"/>
-        <g transform="rotate(-14 94 94)">
-          <rect x="80" y="76" width="28" height="36" rx="2" fill="#ffffff" stroke="#cfc9bb" stroke-width="1.5"/>
-          <rect x="85" y="82" width="18" height="3" fill="#c33d1e"/>
-          <rect x="85" y="88" width="14" height="2.5" fill="#9a978c"/>
-          <rect x="85" y="93" width="16" height="2.5" fill="#9a978c"/>
-          <rect x="85" y="98" width="12" height="2.5" fill="#9a978c"/>
-        </g>
-        <circle cx="60" cy="38" r="17" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="1.5"/>
-        <polygon points="60,14 90,24 60,34 30,24" fill="#14181c"/>
-        <rect x="52" y="24" width="16" height="10" rx="2" fill="#14181c"/>
-        <line x1="90" y1="24" x2="90" y2="40" stroke="#c33d1e" stroke-width="2"/>
-        <circle cx="90" cy="42" r="3" fill="#c33d1e"/>
-        <circle cx="54" cy="38" r="2" fill="#14181c"/>
-        <circle cx="66" cy="38" r="2" fill="#14181c"/>
-        <path d="M54 46 Q60 50 66 46" stroke="#14181c" stroke-width="1.5" fill="none"/>
-      </svg>
+    <div class="hero-ink ink-bottom">
+      <span>Scroll — he walks you through it</span>
+      <span class="ink-right">Mind Curator Studio · Hyderabad · Working worldwide</span>
     </div>
-  </div>
-  <p class="ch-outro">CRAFT&nbsp;WITH&nbsp;INTENT,&nbsp;NOT&nbsp;TEMPLATES.</p>
-</section>
+  </section>
 
-<!-- ══════════ 4 · HOW I WORK (showcase) ══════════ -->
-<section class="w-showcase" id="how">
-  <div class="sc-pin">
-    <div class="sc-grid">
-      <div class="sc-left">
-        <p class="micro sc-eyebrow"><span class="p">/</span> How I Work</p>
-        <ol class="sc-index">
-          <li class="is-active" data-i="0"><span class="sc-num">01</span><span class="sc-name">Discover</span></li>
-          <li data-i="1"><span class="sc-num">02</span><span class="sc-name">Analyze</span></li>
-          <li data-i="2"><span class="sc-num">03</span><span class="sc-name">Strategize</span></li>
-          <li data-i="3"><span class="sc-num">04</span><span class="sc-name">Design</span></li>
-          <li data-i="4"><span class="sc-num">05</span><span class="sc-name">Develop</span></li>
-          <li data-i="5"><span class="sc-num">06</span><span class="sc-name">Deliver</span></li>
-        </ol>
-      </div>
-      <div class="sc-center">
-        <div class="sc-preview">
-          <img class="is-active" loading="lazy" decoding="async" src="frontend/assets/images/hiw/hiw-discover.jpg" alt="Discover">
-          <img loading="lazy" decoding="async" src="frontend/assets/images/hiw/hiw-analyze.jpg" alt="Analyze">
-          <img loading="lazy" decoding="async" src="frontend/assets/images/hiw/hiw-strategize.jpg" alt="Strategize">
-          <img loading="lazy" decoding="async" src="frontend/assets/images/hiw/hiw-design.jpg" alt="Design">
-          <img loading="lazy" decoding="async" src="frontend/assets/images/hiw/hiw-develop.jpg" alt="Develop">
-          <img loading="lazy" decoding="async" src="frontend/assets/images/hiw/hiw-deliver.jpg" alt="Deliver">
-        </div>
-        <h3 class="sc-title" id="scTitle">Discover</h3>
-        <p class="sc-desc" id="scDesc">I start by understanding your idea, business objectives, target audience and the challenges you want to solve.</p>
-      </div>
-      <div class="sc-right">
-        <p class="sc-meta" id="scMetaNum">01 / 06</p>
-        <p class="sc-meta" id="scMetaName">DISCOVER</p>
-        <p class="sc-meta dim" id="scMetaSub">Understanding the Vision</p>
+  <!-- ══════ SELECTED WORK — goo deck ══════ -->
+  <section class="sec work" id="work">
+    <div class="sec-head">
+      <p class="eyebrow">01 — Selected Work</p>
+      <h2 class="h-sec">Work that<br><em>owns</em> the screen</h2>
+      <p class="sec-note">Drag the deck. Click a card to open the full project gallery.</p>
+    </div>
+    <div class="deck-wrap">
+      <canvas id="deck3d"></canvas>
+      <div class="deck-fallback" hidden>
+        <a href="projects/">Open the project gallery →</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <!-- ══════ CLIENTS ══════ -->
+  <section class="sec clients" id="summary">
+    <p class="eyebrow center">02 — In good company</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Whisk &amp; Wren</span><i>✦</i><span>Kapiloka</span><i>✦</i><span>Stoneforge</span><i>✦</i><span>Biscuit &amp; Bramble</span><i>✦</i><span>Foxglove &amp; Ember</span><i>✦</i><span>The Velvet Crumb</span><i>✦</i><span>Stay Well Physio</span><i>✦</i><span>Bakebrewz</span><i>✦</i>
+        <span>Whisk &amp; Wren</span><i>✦</i><span>Kapiloka</span><i>✦</i><span>Stoneforge</span><i>✦</i><span>Biscuit &amp; Bramble</span><i>✦</i><span>Foxglove &amp; Ember</span><i>✦</i><span>The Velvet Crumb</span><i>✦</i><span>Stay Well Physio</span><i>✦</i><span>Bakebrewz</span><i>✦</i>
+      </div>
+    </div>
+    <p class="clients-note">Bakeries, cafés, clinics, groomers, builders — small businesses with websites that punch far above their size.</p>
+  </section>
 
-<!-- ══════════ 5 · TECHNIQUES ══════════ -->
-<!-- ══════════ 5 · PROFESSIONAL SUMMARY ══════════ -->
-<section class="w-summary" id="summary">
-  <div class="sum-glow" id="sumGlow" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="micro"><span class="p">/</span> Professional Summary</p>
-    <h2 class="sum-head">
-      <span class="sum-script" id="sumScript">AI Engineer</span>
-      <span class="sum-line" id="sumLine">building <em>intelligent systems</em> that turn ideas into working products.</span>
-    </h2>
-    <p class="sum-body" id="sumBody">AI Engineer focused on building intelligent systems that turn ideas into practical applications. MCA graduate with a 9.48 CGPA — experienced in LLM-powered Generative AI workflows, React and TypeScript, with PostgreSQL and Supabase for data analysis, data cleaning and structured data management. Combines AI engineering, design thinking and product thinking to build practical, user-focused solutions.</p>
-    <div class="sum-grid">
-      <div class="sum-stat">
-        <div class="sum-num"><span id="sumCount">0.00</span></div>
-        <p class="sum-cap">CGPA —<br>MCA, Loyola Academy</p>
-      </div>
-      <div class="sum-stat">
-        <div class="sum-num">AI Agents</div>
-        <p class="sum-cap">LLM apps &amp; GenAI<br>workflows</p>
-      </div>
-      <a class="sum-stat sum-cta" href="projects/">
-        <div class="sum-num sum-link">See the work <span class="arr">&rarr;</span></div>
-        <p class="sum-cap">Visit the projects<br>section</p>
-      </a>
+  <!-- ══════ PROCESS ══════ -->
+  <section class="sec process">
+    <div class="sec-head">
+      <p class="eyebrow">03 — How we work together</p>
+      <h2 class="h-sec">Four steps.<br><em>No</em> surprises.</h2>
     </div>
-  </div>
-</section>
+    <ol class="steps">
+      <li><span class="step-no">01</span><div><h3>Discover</h3><p>We study your business, your customers and the one action your website must drive — call, booking or sale.</p></div></li>
+      <li><span class="step-no">02</span><div><h3>Design</h3><p>You see a live sample first — real link, on your phone. Nothing is built in full until the sample feels right.</p></div></li>
+      <li><span class="step-no">03</span><div><h3>Develop</h3><p>The full site is engineered around the approved sample: motion, 3D and speed, in clean hand-written code.</p></div></li>
+      <li><span class="step-no">04</span><div><h3>Deliver</h3><p>Verified live on desktop and phone, side by side with the design — then handed over, fully yours.</p></div></li>
+    </ol>
+  </section>
 
-<!-- ══════════ 6 · MASONRY ══════════ -->
-<section class="w-masonry" id="arsenal">
-  <div class="petal-wipe" id="petalWipe" aria-hidden="true">
-    <span class="pw-petal pw-1"></span><span class="pw-petal pw-2"></span>
-    <span class="pw-petal pw-3"></span><span class="pw-petal pw-4"></span>
-    <span class="pw-petal pw-5"></span>
-  </div>
-  <canvas class="petal-field" id="petalField" aria-hidden="true"></canvas>
-  <div class="wrap interest-wrap">
-    <p class="micro micro-dark interest-eyebrow"><span class="p">/</span> 06 · Interests</p>
-    <div class="interest-stage" id="interestStage">
-      <div class="interest-slide is-active" data-i="0">
-        <div class="interest-copy">
-          <h2 class="interest-head">Every move,<br><em>a decision.</em></h2>
-          <p class="interest-text">Chess taught me to think five moves ahead — patience, pattern recognition, calm under pressure. The same mind I bring to code.</p>
-        </div>
-        <div class="interest-img"><img loading="lazy" decoding="async" src="frontend/assets/images/interests/interest-chess.jpg" alt="Chess knight on a board"></div>
-      </div>
-      <div class="interest-slide" data-i="1">
-        <div class="interest-copy">
-          <h2 class="interest-head">Drawn worlds,<br><em>real feelings.</em></h2>
-          <p class="interest-text">Anime showed me how art and story can move millions. It shapes how I think about motion, emotion, and craft in everything I build.</p>
-        </div>
-        <div class="interest-img"><img loading="lazy" decoding="async" src="frontend/assets/images/interests/interest-anime.jpg" alt="Anime landscape at sunset"></div>
-      </div>
-      <div class="interest-slide" data-i="2">
-        <div class="interest-copy">
-          <h2 class="interest-head">Teaching machines<br><em>to think.</em></h2>
-          <p class="interest-text">AI is the tool I build with every day — from screening apps to living experiments. Not hype. Just the most interesting problem of our time.</p>
-        </div>
-        <div class="interest-img"><img loading="lazy" decoding="async" src="frontend/assets/images/interests/interest-ai.jpg" alt="Abstract neural network of light"></div>
-      </div>
+  <!-- ══════ SERVICES ══════ -->
+  <section class="sec services">
+    <div class="sec-head">
+      <p class="eyebrow">04 — Services</p>
+      <h2 class="h-sec">What I <em>build</em></h2>
     </div>
-    <div class="interest-dots" id="interestDots" role="tablist" aria-label="Interests">
-      <button class="is-active" data-go="0" aria-label="Chess"></button>
-      <button data-go="1" aria-label="Anime"></button>
-      <button data-go="2" aria-label="AI"></button>
-    </div>
-  </div>
-</section>
+    <ul class="svc-list">
+      <li><a href="projects/"><span>Business websites</span><small>Fast, sharp, made to convert</small></a></li>
+      <li><a href="projects/"><span>3D &amp; animated sites</span><small>WebGL scenes, scroll journeys, living pages</small></a></li>
+      <li><a href="projects/"><span>Online stores</span><small>Catalogues, carts and checkout that feel easy</small></a></li>
+      <li><a href="projects/"><span>AI assistants</span><small>Local AI agents and automations for your workflow</small></a></li>
+    </ul>
+  </section>
 
-<!-- ══════════ 7 · WHO I BUILD FOR (water ripple) ══════════ -->
-<section class="w-ripple" id="for">
-  <!-- Phase 1: AI Generation (full section) -->
-  <div class="ripple-gen" id="rippleGen">
-    <div class="ripple-blobs">
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
-      <div class="blob blob-3"></div>
-      <div class="blob blob-4"></div>
-      <div class="blob blob-5"></div>
-    </div>
-    <div class="ripple-gen-footer">
-      <span class="ripple-gen-status">Generating · <b id="ripplePct">0%</b></span>
-      <span class="ripple-gen-eta">Est. ~<b id="rippleEta">8</b>s remaining</span>
-    </div>
-    <p class="ripple-gen-text" id="rippleGenText">Dreaming it up.</p>
-  </div>
-  <!-- Phase 2: Water Ripple -->
-  <div class="ripple-water" id="rippleWater">
-    <canvas id="rippleCanvas"></canvas>
-    <div class="ripple-content">
-      <p class="ripple-eyebrow">Who I Build For</p>
-      <h2 class="ripple-headline">We Think. We Design. <em>We Build.</em></h2>
-      <p class="ripple-tagline">Turning ideas into meaningful digital experiences and practical solutions.</p>
-      <div class="ripple-deck-wrap">
-        <div class="ripple-deck" id="rippleDeck">
-          <div class="ripple-stack" id="rippleStack">
-            <div class="r-card" data-i="0" data-pos="0"><div class="r-card-img r-img-1"><span>Website Development</span></div></div>
-            <div class="r-card" data-i="1" data-pos="1"><div class="r-card-img r-img-2"><span>Portfolio &amp; Landing Pages</span></div></div>
-            <div class="r-card" data-i="2" data-pos="2"><div class="r-card-img r-img-3"><span>Dashboards &amp; Web Apps</span></div></div>
-            <div class="r-card" data-i="3" data-pos="3"><div class="r-card-img r-img-4"><span>Digital Problem Solving</span></div></div>
-            <div class="r-card" data-i="4" data-pos="4"><div class="r-card-img r-img-5"><span>Website Improvements</span></div></div>
-            <div class="r-card" data-i="5" data-pos="5"><div class="r-card-img r-img-6"><span>Templates &amp; UI Kits</span></div></div>
-          </div>
-        </div>
-        <div class="ripple-text">
-          <h3 class="ripple-name" id="rippleName">Portfolio</h3>
-          <p class="ripple-role" id="rippleRole">Web Design</p>
-          <p class="ripple-desc" id="rippleDesc">Stunning portfolio websites that showcase your work and land clients. Built with modern tech, designed to impress.</p>
-          <div class="ripple-nav">
-            <button class="ripple-arrow" id="ripplePrev" aria-label="Previous">←</button>
-            <button class="ripple-arrow" id="rippleNext" aria-label="Next">→</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ 8 · READY FOR PROJECT ══════════ -->
-<section class="rfp" id="ready">
-  <div class="rfp-backdrop" aria-hidden="true">ready</div>
-  <div class="rfp-stage" aria-hidden="true">
-    <canvas id="rfp-canvas"></canvas>
-    <img class="rfp-fallback" loading="lazy" decoding="async" src="frontend/assets/images/sculpture/sculpture-light.webp" alt="" aria-hidden="true">
-  </div>
-  <div class="rfp-hint" aria-hidden="true">Move across the form</div>
-  <div class="rfp-bottom">
-    <div class="rfp-left">
-      <p class="rfp-eyebrow"><span></span>Frontend Developer &mdash; Est. 2026</p>
-      <h2 class="rfp-title">Ready for<br><em>project.</em></h2>
-    </div>
-    <div class="rfp-right">
-      <p class="rfp-desc">I build frontend websites with the precision of engineering and the patience of craft &mdash; work that holds up under attention.</p>
-      <div class="rfp-ctas">
-        <a class="rfp-cta-solid" href="#contact">Start a project <span>&rarr;</span></a>
-        <a class="rfp-cta-line" href="projects/">Selected work <span>&rarr;</span></a>
-      </div>
-    </div>
-  </div>
-  <a class="rfp-credit" href="https://guglielmogiannattasio.it" target="_blank" rel="noopener">by guglielmogiannattasio.it</a>
-</section>
-
-<!-- ══════════ 9 · STARBURST THANKS FOOTER ══════════ -->
-<footer class="stf" id="contact">
-  <div class="stf-fx" aria-hidden="true" id="stf-fx"></div>
-  <div class="stf-in">
-    <div id="stf-logo"></div>
-    <div class="stf-mid">
-      <div class="stf-stage">
-        <svg class="stf-orbit" id="stf-orbit" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path id="stf-orbit-path" vector-effect="non-scaling-stroke" d=""/>
-        </svg>
-        <span class="stf-star-wrap">
-          <button type="button" class="stf-star" id="stf-star" aria-label="Say thanks another way">
-            <span class="stf-star-pop" id="stf-pop">
-              <svg class="stf-star-svg" viewBox="-52 -52 104 104" aria-hidden="true" focusable="false">
-                <path id="stf-star-path" vector-effect="non-scaling-stroke" d=""/>
-              </svg>
-            </span>
-            <span class="stf-sparks" id="stf-sparks" aria-hidden="true"></span>
-          </button>
+  <!-- ══════ CONTACT / FOOTER ══════ -->
+  <footer class="sec contact" id="contact">
+    <canvas id="meltBg" aria-hidden="true"></canvas>
+    <div class="contact-in">
+      <p class="eyebrow center">05 — Say hello</p>
+      <h2 class="h-hello">HELLO</h2>
+      <p class="contact-note">One project at a time, built properly. Tell me about yours.</p>
+      <a class="btn-solid big" href="mailto:dinesh.merugu.kumar@gmail.com">dinesh.merugu.kumar@gmail.com</a>
+      <div class="foot-row">
+        <span>© 2026 Dinesh Kumar — Mind Curator Studio</span>
+        <span class="foot-links">
+          <a href="https://www.instagram.com/dinesh.kumar_i" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://github.com/m-arjun-same" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/m-dinesh-23210b3a3" target="_blank" rel="noopener">LinkedIn</a>
         </span>
-        <h2 class="stf-h">
-          <span class="stf-sr" id="stf-sr"></span>
-          <span id="stf-word" aria-hidden="true"></span>
-        </h2>
-        <span id="stf-tagline"></span>
       </div>
-      <p class="stf-signoff">now go build something sharp.</p>
     </div>
-    <nav class="stf-links" aria-label="Contact" id="stf-links"></nav>
-  </div>
-</footer>
+  </footer>
 
+</main>
 
 <script src="frontend/js/vendor/gsap.min.js"></script>
 <script src="frontend/js/vendor/ScrollTrigger.min.js"></script>
 <script src="frontend/js/vendor/lenis.min.js"></script>
-<script src="frontend/js/landing-page.js"></script>
-<script src="frontend/js/interests.js?v=1"></script>
-<script src="frontend/js/showcase.js?v=1"></script>
-<script src="frontend/js/sections.js"></script>
-<script src="frontend/js/storm.js"></script>
-<script src="frontend/js/footer.js?v=2"></script>
-<script src="frontend/js/liquid-engine.js"></script>
-<script src="frontend/js/rfp-sculpture.js"></script>
-  <script src="frontend/js/water-ripple.js"></script>
-  <script src="frontend/js/ripple-deck.js"></script>
+<script src="frontend/js/engine-audio.js?v=2"></script>
+<script type="module" src="frontend/js/engine-hero.js?v=2"></script>
+<script type="module" src="frontend/js/engine-deck.js?v=2"></script>
+<script type="module" src="frontend/js/engine-melt.js?v=2"></script>
+<script>
+document.getElementById('hxToggle').addEventListener('click',function(){document.body.classList.toggle('hx-light');this.classList.toggle('on')});
+window.addEventListener('load',function(){setTimeout(function(){document.querySelector('.loader').classList.add('done')},350)});
+setTimeout(function(){document.querySelector('.loader').classList.add('done')},4000);
+</script>
 </body>
 </html>
