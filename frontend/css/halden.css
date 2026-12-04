@@ -303,3 +303,6 @@ header{animation:riseIn .8s cubic-bezier(.8,0,.2,1) both}
 .jcard figure img,.qcard{transition:transform .8s cubic-bezier(.8,0,.2,1),box-shadow .8s}
 .jcard:hover figure img{transform:scale(1.06)}
 .marq{display:none}
+
+.g4{width:30.5%;margin-left:67.5%}
+.gantt{overflow:hidden}
