@@ -18,7 +18,7 @@ const stack=$('.stack'); let order=[0,1,2,3];
 function paintStack(){
   $$('figure',stack).forEach((f,i)=>{
     const p=order.indexOf(i), rots=[-7,-2,3,7], tx=[-46,-16,14,42];
-    f.style.left=(p*21)+'%'; f.style.transform=`rotate(${rots[p]}deg) scale(${.94+p*.02})`;
+    f.style.left=(p*18)+'%'; f.style.transform=`rotate(${rots[p]}deg) scale(${.94+p*.02})`;
     f.style.zIndex=p+1;
   });
 }
