@@ -18,7 +18,7 @@ const stack=$('.stack'); let order=[0,1,2,3];
 function paintStack(){
   $$('figure',stack).forEach((f,i)=>{
     const p=order.indexOf(i), rots=[-7,-2,3,7], tx=[-46,-16,14,42];
-    f.style.transform=`rotate(${rots[p]}deg) translate(${tx[p]}%,${p%2?0:2}%) scale(${.92+p*.02})`;
+    f.style.left=(p*21)+'%'; f.style.transform=`rotate(${rots[p]}deg) scale(${.94+p*.02})`;
     f.style.zIndex=p+1;
   });
 }
@@ -36,7 +36,7 @@ addEventListener('scroll',()=>{
   const r=reel.getBoundingClientRect(), total=reel.offsetHeight-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
   rwords.forEach((w,i)=>{ w.style.transform=`translateX(${(i-1.5)*p*2.2}vw)`; });
-  rvid.style.width=(56+p*44)+'%';
+  rvid.style.width=(56+p*44)+'%'; rvid.style.borderRadius=(24*(1-p))+'px';
   // manifesto word reveal
   const m=$('.mani-text'); if(m){
     const mr=m.getBoundingClientRect(), mp=Math.min(1,Math.max(0,(innerHeight*.85-mr.top)/(mr.height+innerHeight*.3)));
