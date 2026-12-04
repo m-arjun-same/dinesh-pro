@@ -239,6 +239,6 @@ html:not(.gsap-on) .reel-space{display:block}
 @media(max-width:760px){
  .hero{min-height:100svh}
  .hero-intro{top:13vh;width:82vw}
- .stack{right:50%;top:52%}
+ .stack{right:50%;top:52%;transform:translate(50%,-52%)}
  .hero .giant{left:7vw}
 }
