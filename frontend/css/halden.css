@@ -242,3 +242,21 @@ html:not(.gsap-on) .reel-space{display:block}
  .stack{right:50%;top:52%;transform:translate(50%,-52%)}
  .hero .giant{left:7vw}
 }
+
+/* v7: reference-true hero */
+.hero:after{display:none}
+.blobs{display:none}
+.sound{background:transparent;border:1px solid rgba(8,7,8,.35);color:var(--ink);font-size:15px;letter-spacing:1px;width:52px;height:52px}
+.burger{display:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;border:none;font-size:22px;align-items:center;justify-content:center}
+.stack{width:min(27vw,400px);height:auto;aspect-ratio:3/3.6;right:auto;left:50%;top:50%;transform:translate(-38%,-54%)}
+.stack figure{width:100%;left:0!important}
+.hero-copy{font-weight:700;color:var(--ink);font-size:max(15px,1.25vw);right:5vw;top:auto;bottom:31vh;transform:none}
+.hero .giant{font-weight:700;font-size:24vw;letter-spacing:-.045em;transform:translateY(16%)}
+.hero-intro b{font-weight:700}
+@media(max-width:760px){
+ .head-r .cta,.head-r .sound{display:none}
+ .burger{display:inline-flex}
+ .stack{width:62vw;left:50%;top:47%;transform:translate(-50%,-50%)}
+ .hero-copy{bottom:29vh;right:7vw;font-size:19px}
+ .hero .giant{font-size:23vw;transform:translateY(10%)}
+}

@@ -26,10 +26,10 @@ const stack=$('.stack'); let order=[0,1,2,3];
 function paintStack(){
   if(!stack) return;
   $$('figure',stack).forEach((f,i)=>{
-    const p=order.indexOf(i), rots=[-7,-2,3,7];
-    f.style.left=(p*18)+'%';
-    f.dataset.rot=rots[p];
-    if(!window.gsap) f.style.transform=`rotate(${rots[p]}deg) scale(${.94+p*.02})`;
+    const p=order.indexOf(i), rots=[-5,-1.5,2,4.5], ox=[-4,-1.5,2,0], oy=[-5,-6,-3,0];
+    f.style.left='0';
+    f.dataset.rot=rots[p]; f.dataset.ox=ox[p]; f.dataset.oy=oy[p];
+    if(!window.gsap) f.style.transform=`translate(${ox[p]}%,${oy[p]}%) rotate(${rots[p]}deg)`;
     f.style.zIndex=p+1;
   });
 }
@@ -46,7 +46,7 @@ if(stack){
 }
 function animateStack(){
   if(!window.gsap||!stack) return;
-  $$('figure',stack).forEach(f=>gsap.to(f,{rotation:parseFloat(f.dataset.rot||0),scale:.96,duration:.7,ease:'power3.out'}));
+  $$('figure',stack).forEach(f=>gsap.to(f,{rotation:parseFloat(f.dataset.rot||0),xPercent:parseFloat(f.dataset.ox||0),yPercent:parseFloat(f.dataset.oy||0),duration:.7,ease:'power3.out'}));
 }
 
 // ---- custom cursor, lerped ----
@@ -86,15 +86,10 @@ if(!window.gsap||reduced){
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const t=$(a.getAttribute('href')); if(t&&lenis){e.preventDefault(); lenis.scrollTo(t,{offset:0,duration:1.4});} }));
 
   // hero intro: overlay words sweep, then stack flies in, intro + giant rise
-  if(lenis) lenis.stop();
-  const tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:()=>{ if(lenis) lenis.start(); }});
-  tl.from('.intro p',{yPercent:60,opacity:0,duration:.8,ease:'power4.out'})
-    .from('.intro small',{opacity:0,y:14,duration:.5},'-=.4')
-    .to('.intro',{yPercent:-100,duration:.85,ease:'power4.inOut',delay:.55});
+  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
   tl.from('.hero-intro',{y:40,opacity:0,duration:.9},.15)
     .from('.stack figure',{y:120,opacity:0,rotation:14,stagger:.13,duration:1.05,ease:'power4.out'},'-=.5')
     .from('.hero .giant',{y:120,duration:1.1,ease:'power4.out'},'-=.8')
-    .from('header',{y:-30,opacity:0,duration:.7},'-=.7')
     .from('.scroll-cue',{opacity:0,duration:.5},'-=.3');
   animateStack();
   gsap.to('.scroll-cue',{y:8,repeat:-1,yoyo:true,duration:.9,ease:'sine.inOut'});
