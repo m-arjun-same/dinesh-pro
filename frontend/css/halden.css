@@ -208,3 +208,13 @@ footer .giant{color:#fff;transform:translateY(-22%)}
 .tile.few i{height:42%;background:var(--accent);opacity:.9}
 .tile.few span{color:#fff}
 footer .giant{transform:translateY(-6%)}
+
+/* motion system v4 */
+html.gsap-on .reel-sticky,html.gsap-on .svc-sticky{position:relative}
+html.gsap-on .stack figure{animation:none;opacity:1}
+.reel-space{display:none}
+html:not(.gsap-on) .reel-space{display:block}
+.svc-space{display:none} html.gsap-on .svc-space{display:none} html:not(.gsap-on) .svc-space{display:block}
+.scroll-cue{position:absolute;left:5vw;bottom:16vh;z-index:2;color:var(--muted);font-size:max(12px,.85vw);display:flex;align-items:center;gap:.6em}
+.scroll-cue b{font-weight:400;color:var(--accent)}
+.mani-text .w{color:#bcc6cf}
