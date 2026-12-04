@@ -3,156 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dinesh Kumar — Creative Developer</title>
-<meta name="description" content="Dinesh Kumar — creative developer & Mind Curator Studio. Websites that sell: designed, engineered and verified live before delivery.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%230f0f0f'/%3E%3Crect x='3' y='2' width='2' height='4' fill='%23dde4c3'/%3E%3Crect x='2' y='3' width='4' height='2' fill='%23dde4c3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="frontend/css/landing3.css?v=1">
-<script type="importmap">
-{"imports":{"three":"./frontend/js/vendor/three.module.js","three/addons/":"./frontend/js/vendor/addons/"}}
-</script>
+<title>Dinesh Kumar — Creative Developer | Mind Curator Studio</title>
+<meta name="description" content="Dinesh Kumar — creative developer & Mind Curator Studio, Hyderabad to worldwide. Websites that sell: sample first, verified live on your phone before delivery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23080708'/%3E%3Crect x='3' y='2' width='2' height='4' fill='%232176ff'/%3E%3Crect x='2' y='3' width='4' height='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="frontend/css/halden.css?v=1">
 </head>
 <body>
+<div class="cursor" aria-hidden="true"></div>
 
-<div class="loader"><div class="mark">DINESH KUMAR — LOADING</div></div>
-
-<header class="nav">
-  <a class="brand" href="#top" aria-label="Dinesh Kumar — home">
-    <span class="monogram" aria-hidden="true"><i></i><i class="g"></i><i class="o"></i><i></i></span>
-    <span class="roll"><span class="roll-in"><span>Dinesh&nbsp;Kumar</span><span>Dinesh&nbsp;Kumar</span></span></span>
-  </a>
-  <nav class="nav-links">
-    <a href="#top"><span class="roll"><span class="roll-in"><span>Home</span><span>Home</span></span></span></a>
-    <a href="#summary"><span class="roll"><span class="roll-in"><span>About</span><span>About</span></span></span></a>
-    <a href="#work"><span class="roll"><span class="roll-in"><span>Work</span><span>Work</span></span></span></a>
-    <a href="#services"><span class="roll"><span class="roll-in"><span>Services</span><span>Services</span></span></span></a>
+<header>
+  <a class="logo" href="#top">Dinesh<sup>®</sup></a>
+  <nav class="pill" aria-label="Main">
+    <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#journal">Journal</a>
   </nav>
-  <a class="btn btn-nav" href="#contact">Start a project <span class="arr">↗</span></a>
+  <div class="head-r">
+    <a class="cta" href="#contact">Let's Talk <i>↗</i></a>
+  </div>
 </header>
 
-<!-- fixed 3D stage: Dinesh's bust + studio desk, driven by scroll -->
-<canvas id="stage3d" aria-hidden="true"></canvas>
-
 <main id="top">
+<!-- HERO -->
+<section class="hero wrap">
+  <p class="hero-intro">Dinesh Kumar is a creative developer shaping websites, products and campaigns for ambitious small businesses in Hyderabad and worldwide.</p>
+  <div class="hero-mid">
+    <div class="stack" data-cursor="See Work" role="link" aria-label="See the work" onclick="location.href='#work'">
+      <figure><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?q=80&w=900&auto=format&fit=crop" alt="Studio workspace"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=900&auto=format&fit=crop" alt="Code on a laptop"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=900&auto=format&fit=crop" alt="Web design work"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?q=80&w=900&auto=format&fit=crop" alt="Design sketches"></figure>
+    </div>
+    <p class="hero-copy">© 2026</p>
+  </div>
+  <div class="giant" aria-hidden="true">Dinesh<sup>®</sup></div>
+</section>
 
-  <!-- ══════ HERO ══════ -->
-  <section class="sec hero">
-    <div class="hero-ink ink-top">
-      <p class="meta">Portfolio — Mind Curator Studio</p>
-      <h1 class="headline">Websites that sell.<br>Stories that stay.</h1>
-    </div>
-    <div class="hero-ink ink-br">
-      <p class="type-text">I design and build cinematic websites for small businesses with big ambitions — sample first, verified live on your phone before anything is final.</p>
-    </div>
-    <div class="hero-ink ink-bl">
-      <p class="meta">Dinesh Kumar — Creative Developer</p>
-      <p class="meta dim">Hyderabad → Worldwide · Scroll ↓</p>
-    </div>
-  </section>
+<!-- REEL PIN -->
+<div class="reel"><div class="reel-sticky wrap">
+  <p class="reel-words"><span class="w dim">I Make</span> <span class="w">Websites</span> <span class="w dim">People</span> <span class="w serif">Stop For.</span></p>
+  <figure class="reel-video">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop" alt="Studio">
+    <figcaption>One rule: if it doesn't make someone stop, I start again. Sample first — verified live on your phone before anything is final.</figcaption>
+  </figure>
+</div><div class="reel-space"></div></div>
 
-  <!-- ══════ NAME / ABOUT ══════ -->
-  <section class="sec name" id="summary">
-    <p class="meta">01 — Who</p>
-    <h2 class="giant-name">DINESH<br>KUMAR</h2>
-    <div class="name-grid">
-      <h3 class="type-head">Creative<br>Developer</h3>
-      <div class="name-copy">
-        <p class="type-text">I'm the one-person studio behind Mind Curator. Every project gets the full treatment — art direction, motion, 3D and code — because a website isn't a page. It's the hardest-working employee your business has.</p>
-        <ul class="facts">
-          <li>Hyderabad based</li>
-          <li>Working worldwide</li>
-          <li>Sample first, always</li>
-        </ul>
+<!-- MANIFESTO + STATS -->
+<section class="wrap" id="about">
+  <div class="mani-grid">
+    <div>
+      <p class="mani-text" id="maniText">A one-person studio for brands that would rather be useful than loud. I design and build the whole thing, then stay to see whether it worked.</p>
+      <p style="margin-top:1.6vw"><a class="u-link" href="#work">See the work <span>↗</span></a></p>
+    </div>
+    <figure class="mani-photo rv"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop" alt="Working in the studio"></figure>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>100%</b><span>Own code, every build</span></div>
+    <div class="stat"><b>1</b><span>Person you deal with, start to finish</span></div>
+    <div class="stat"><b>2</b><span>Cities in one — Hyderabad base, worldwide clients</span></div>
+    <div class="stat"><b>4</b><span>Phases, each closed with your yes</span></div>
+    <div class="stat"><b>390px</b><span>Phone check on every delivery</span></div>
+    <div class="stat"><b>0</b><span>Generic templates reused</span></div>
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section class="wrap" id="work">
+  <div class="head-row"><h2 class="h2">Selected <span class="serif">Work</span></h2><a class="u-link" href="projects/">See All Work <span>↗</span></a></div>
+  <div class="work-grid">
+    <a class="work-card rv" href="projects/" data-cursor="View"><div class="meta-row"><span>2026</span><span>Branding, Web</span></div><figure><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&auto=format&fit=crop" alt="Bakebrewz bakery"></figure><div class="title-row"><h3>Bakebrewz</h3><span>Bakery site, KPHB ↗</span></div></a>
+    <a class="work-card rv" href="projects/" data-cursor="View"><div class="meta-row"><span>2026</span><span>Web, Booking</span></div><figure><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop" alt="Stay Well physiotherapy"></figure><div class="title-row"><h3>Stay Well Physio</h3><span>Clinic site ↗</span></div></a>
+    <a class="work-card rv" href="projects/" data-cursor="View"><div class="meta-row"><span>2026</span><span>Branding, Web</span></div><figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop" alt="Men of Honor barbershop"></figure><div class="title-row"><h3>Men of Honor</h3><span>Barbershop site, Florida ↗</span></div></a>
+    <a class="work-card rv" href="projects/" data-cursor="View"><div class="meta-row"><span>2026</span><span>3D, Web</span></div><figure><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1200&auto=format&fit=crop" alt="Mind Curator studio work"></figure><div class="title-row"><h3>Mind Curator</h3><span>Studio, 3D card ↗</span></div></a>
+  </div>
+</section>
+
+<!-- RECENT CLIENTS -->
+<section class="wrap">
+  <div class="head-row"><h2 class="h2">Recent <span class="serif">Clients</span></h2><p>Businesses from the last rounds of work, and what each one got built. Hover a name.</p></div>
+  <div class="clients-grid">
+    <div class="client"><small>Bakery &amp; café</small><h3>Bakebrewz</h3><span class="arr">↗</span><div class="metric">Full bakery website — own code, live</div></div>
+    <div class="client"><small>Physiotherapy</small><h3>Stay Well Physio</h3><span class="arr">↗</span><div class="metric">Clinic website — services, trust, bookings</div></div>
+    <div class="client"><small>Barbershop</small><h3>Men of Honor</h3><span class="arr">↗</span><div class="metric">Barbershop site with in-page image editing</div></div>
+    <div class="client"><small>Café</small><h3>Whisk &amp; Wren</h3><span class="arr">↗</span><div class="metric">Café website — mobile fit rebuilt by eye</div></div>
+    <div class="client"><small>Construction</small><h3>Stoneforge</h3><span class="arr">↗</span><div class="metric">Builder website — phone fit fixed and live</div></div>
+    <div class="client"><small>Pet grooming</small><h3>Happy Golden Paws</h3><span class="arr">↗</span><div class="metric">Grooming site — WhatsApp first, no detours</div></div>
+    <div class="client"><small>Fitness</small><h3>A1 Fitness</h3><span class="arr">↗</span><div class="metric">Gym website — integrated hero composition</div></div>
+    <div class="client"><small>Nail studio</small><h3>AURI Nail Bar</h3><span class="arr">↗</span><div class="metric">Studio site — one colour world, whole page</div></div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="wrap">
+  <div class="head-row"><h2 class="h2">How We <span class="serif">Work</span></h2><p>Four phases. Each one closes with your yes before the next one opens.</p></div>
+  <div class="gantt">
+    <div class="weeks"><span>W01</span><span>W02</span><span>W03</span><span>W04</span><span>W05</span><span>W06</span><span>W07</span><span>W08</span><span>W09</span><span>W10</span></div>
+    <div class="gbar" style="width:20%">Discover</div>
+    <div class="gbar" style="width:20%;margin-left:20%">Design — sample first</div>
+    <div class="gbar" style="width:50%;margin-left:40%">Develop</div>
+    <div class="gbar" style="width:18%;margin-left:90%">Deliver</div>
+  </div>
+  <div class="phases">
+    <div class="phase rv"><small>01 / First</small><h3>Discover</h3><p>Your business, your customers, and the one action the site must drive.</p></div>
+    <div class="phase rv"><small>02 / Sample</small><h3>Design</h3><p>A live sample first — a real link on your phone. Nothing full-size until it feels right.</p></div>
+    <div class="phase rv"><small>03 / Build</small><h3>Develop</h3><p>The full site engineered around the approved sample: motion, 3D, speed.</p></div>
+    <div class="phase rv"><small>04 / Handover</small><h3>Deliver</h3><p>Verified live on desktop and phone, side by side with the design. Then it's yours.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES PIN -->
+<div class="svc" id="services">
+  <div class="svc-sticky wrap">
+    <div style="flex:1">
+      <div class="svc-head" style="text-align:left"><h2 class="h2">My <span class="serif">Services</span></h2><p>Six disciplines in one pair of hands. Hire me for one or all six.</p></div>
+      <div style="display:flex;gap:3vw;margin-top:2.4vw;align-items:flex-start;flex-wrap:wrap">
+        <div class="svc-img">
+          <img class="on" src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1400&auto=format&fit=crop" alt="Business websites">
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1400&auto=format&fit=crop" alt="Brand and identity">
+          <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1400&auto=format&fit=crop" alt="Websites and products">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1400&auto=format&fit=crop" alt="Motion and 3D">
+          <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1400&auto=format&fit=crop" alt="Online stores">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1400&auto=format&fit=crop" alt="AI assistants">
+        </div>
+        <div class="svc-side"><small id="svcCount">01 / 06</small><h3 id="svcName">Business Websites</h3><p id="svcDesc"></p></div>
       </div>
     </div>
-  </section>
+  </div>
+  <div class="svc-space"></div><div class="svc-space"></div><div class="svc-space"></div><div class="svc-space"></div><div class="svc-space"></div>
+</div>
 
-  <!-- ══════ SERVICES ══════ -->
-  <section class="sec services" id="services">
-    <p class="meta">02 — Services</p>
-    <h2 class="type-title">Get Found. Get Chosen.<br>Get Bought.</h2>
-    <ul class="svc-list">
-      <li><a href="#work"><span class="svc-idx">/ 01</span><span class="svc-name">Business Websites</span><span class="svc-desc">Found on Google, trusted in seconds</span><span class="arr">↗</span></a></li>
-      <li><a href="#work"><span class="svc-idx">/ 02</span><span class="svc-name">3D &amp; Animated Sites</span><span class="svc-desc">Chosen because nobody forgets them</span><span class="arr">↗</span></a></li>
-      <li><a href="#work"><span class="svc-idx">/ 03</span><span class="svc-name">Online Stores</span><span class="svc-desc">Bought from, without friction</span><span class="arr">↗</span></a></li>
-      <li><a href="#work"><span class="svc-idx">/ 04</span><span class="svc-name">AI Assistants</span><span class="svc-desc">Working while you sleep</span><span class="arr">↗</span></a></li>
-    </ul>
-  </section>
+<!-- CLIENT WORDS — studio statements, no invented testimonials -->
+<section class="wrap">
+  <div class="quote-feat">
+    <figure class="rv"><img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=1000&auto=format&fit=crop" alt="Design work on screen"></figure>
+    <div class="rv"><blockquote>“Websites that sell. Stories that stay. A website isn't a page — it's the hardest-working employee your business has.”</blockquote>
+      <div class="who"><div class="avatar">DK</div><div><b>Dinesh Kumar</b><span>Creative Developer, Mind Curator Studio</span></div></div></div>
+  </div>
+  <div class="quote-grid">
+    <div class="rv"><blockquote>“Sample first, always. You see a live link on your phone before anything is final.”</blockquote><div class="who"><div class="avatar">MC</div><div><b>The Studio Rule</b><span>How every project starts</span></div></div></div>
+    <div class="rv"><blockquote>“Verified live — desktop and 390px phone, side by side with the design, before I call it done.”</blockquote><div class="who"><div class="avatar">QA</div><div><b>The Delivery Rule</b><span>How every project ends</span></div></div></div>
+  </div>
+</section>
 
-  <!-- ══════ SELECTED WORK — goo deck ══════ -->
-  <section class="sec work" id="work">
-    <p class="meta">03 — Selected Work</p>
-    <h2 class="type-title">Your brand, built to sell.<br>Open it up and see.</h2>
-    <div class="deck-wrap">
-      <canvas id="deck3d"></canvas>
-      <div class="deck-fallback" hidden>
-        <a href="projects/">Open the project gallery →</a>
-      </div>
+<!-- JOURNAL -->
+<section class="wrap" id="journal">
+  <div class="head-row"><h2 class="h2">From the <span class="serif">Journal</span></h2><a class="u-link" href="#contact">Start yours <span>↗</span></a></div>
+  <div class="journal-grid">
+    <a class="jcard rv" href="#contact" data-cursor="Read"><figure><img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=1000&auto=format&fit=crop" alt="Project planner"></figure><div class="jmeta"><span class="tag">Studio</span><span>Process</span></div><h3>Every project gets a plan, and the client keeps it.</h3></a>
+    <a class="jcard rv" href="#contact" data-cursor="Read"><figure><img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=1000&auto=format&fit=crop" alt="Design tools"></figure><div class="jmeta"><span class="tag">Design</span><span>Sample first</span></div><h3>The sample is the cheap part. Approving it early isn't.</h3></a>
+    <a class="jcard rv" href="#contact" data-cursor="Read"><figure><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop" alt="Project dashboard"></figure><div class="jmeta"><span class="tag">Build</span><span>Verified live</span></div><h3>Nothing real is done until it works on your phone.</h3></a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="wrap" id="contact">
+  <h2 class="cta-h">Got a Project? <span class="serif">Send It Over.</span></h2>
+  <div class="avail"><p class="meta">Availability</p><p>Booking new projects — send your launch date.</p>
+    <div class="tiles">
+      <div class="tile open"><b>Dec</b><span>Open</span></div>
+      <div class="tile open"><b>Jan</b><span>Open</span></div>
+      <div class="tile few"><i></i><b>Feb</b><span>Few slots</span></div>
+      <div class="tile open"><b>Mar</b><span>Open</span></div>
+      <div class="tile open"><b>Apr</b><span>Open</span></div>
+      <div class="tile open"><b>May</b><span>Open</span></div>
     </div>
-    <p class="sec-note">Drag the deck. Click a card to open the full project gallery.</p>
-  </section>
-
-  <!-- ══════ CLIENTS ══════ -->
-  <section class="sec clients">
-    <p class="meta center">04 — In good company</p>
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Whisk &amp; Wren</span><i>✦</i><span>Kapiloka</span><i>✦</i><span>Stoneforge</span><i>✦</i><span>Biscuit &amp; Bramble</span><i>✦</i><span>Foxglove &amp; Ember</span><i>✦</i><span>The Velvet Crumb</span><i>✦</i><span>Stay Well Physio</span><i>✦</i><span>Bakebrewz</span><i>✦</i>
-        <span>Whisk &amp; Wren</span><i>✦</i><span>Kapiloka</span><i>✦</i><span>Stoneforge</span><i>✦</i><span>Biscuit &amp; Bramble</span><i>✦</i><span>Foxglove &amp; Ember</span><i>✦</i><span>The Velvet Crumb</span><i>✦</i><span>Stay Well Physio</span><i>✦</i><span>Bakebrewz</span><i>✦</i>
-      </div>
-    </div>
-    <p class="clients-note">Bakeries, cafés, clinics, groomers and builders — small businesses whose websites punch far above their size.</p>
-  </section>
-
-  <!-- ══════ WHERE CODE MEETS ART ══════ -->
-  <section class="sec art">
-    <canvas id="meltBg" aria-hidden="true"></canvas>
-    <div class="art-in">
-      <p class="meta">05 — Playground</p>
-      <h2 class="type-title light">Where Code<br>Meets Art.</h2>
-      <p class="type-text light-dim">Shaders, physics and light — the living layer under every site I ship. Move your cursor through it.</p>
-    </div>
-  </section>
-
-  <!-- ══════ PROCESS ══════ -->
-  <section class="sec process">
-    <p class="meta">06 — Process</p>
-    <h2 class="type-title">How we work together</h2>
-    <ol class="steps">
-      <li><span class="step-no">/ 01</span><h3 class="type-head">Discover</h3><p class="type-text dim">Your business, your customers, and the one action the site must drive.</p></li>
-      <li><span class="step-no">/ 02</span><h3 class="type-head">Design</h3><p class="type-text dim">A live sample first — a real link on your phone. Nothing full-size until it feels right.</p></li>
-      <li><span class="step-no">/ 03</span><h3 class="type-head">Develop</h3><p class="type-text dim">The full site engineered around the approved sample: motion, 3D, speed.</p></li>
-      <li><span class="step-no">/ 04</span><h3 class="type-head">Deliver</h3><p class="type-text dim">Verified live on desktop and phone, side by side with the design. Then it's yours.</p></li>
-    </ol>
-  </section>
-
-  <!-- ══════ CONTACT ══════ -->
-  <footer class="sec contact" id="contact">
-    <p class="meta">07 — Contact</p>
-    <h2 class="type-title">Got a project in mind?</h2>
-    <p class="h-hello">HELLO</p>
-    <a class="btn btn-big" href="mailto:dinesh.merugu.kumar@gmail.com">dinesh.merugu.kumar@gmail.com <span class="arr">↗</span></a>
-    <div class="foot-row">
-      <span>© 2026 Dinesh Kumar — Mind Curator Studio</span>
-      <span class="foot-links">
-        <a href="https://www.instagram.com/dinesh.kumar_i" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://github.com/m-arjun-same" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/m-dinesh-23210b3a3" target="_blank" rel="noopener">LinkedIn</a>
-      </span>
-    </div>
-  </footer>
-
+  </div>
+  <div class="cta-row">
+    <p>Send a few lines about the project and your launch date. I reply myself — no account manager, no ticket queue.</p>
+    <a class="u-link" href="mailto:dinesh.merugu.kumar@gmail.com">dinesh.merugu.kumar@gmail.com</a>
+    <a class="cta blue" href="mailto:dinesh.merugu.kumar@gmail.com">Start a Project <i>↗</i></a>
+  </div>
+</section>
 </main>
 
-<script src="frontend/js/vendor/gsap.min.js"></script>
-<script src="frontend/js/vendor/ScrollTrigger.min.js"></script>
-<script src="frontend/js/vendor/lenis.min.js"></script>
-<script src="frontend/js/engine-audio.js?v=3"></script>
-<script type="module" src="frontend/js/engine-stage.js?v=1"></script>
-<script type="module" src="frontend/js/engine-deck.js?v=3"></script>
-<script type="module" src="frontend/js/engine-melt.js?v=3"></script>
+<footer>
+  <div class="giant" aria-hidden="true">Dinesh</div>
+  <div class="foot-grid">
+    <div><h4>About</h4><p>A one-person creative studio in Hyderabad, working worldwide. I design and build websites that are useful, not loud — then stay to see whether they worked.</p>
+      <div class="socials"><a href="https://www.instagram.com/dinesh.kumar_i" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/m-arjun-same" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/m-dinesh-23210b3a3" target="_blank" rel="noopener">LinkedIn</a></div></div>
+    <div><h4>Studio</h4><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#journal">Journal</a><a href="#contact">Contact</a></div>
+    <div><h4>Contact</h4><a href="mailto:dinesh.merugu.kumar@gmail.com">Book a call</a><a href="mailto:dinesh.merugu.kumar@gmail.com">dinesh.merugu.kumar@gmail.com</a></div>
+  </div>
+  <div class="foot-bar"><span><span class="dot"></span><span id="hydClock">Hyderabad --:--</span></span><span>© 2026 Dinesh Kumar — Mind Curator Studio</span><span>Hyderabad → Worldwide</span></div>
+</footer>
+
 <script>
-window.addEventListener('load',function(){setTimeout(function(){document.querySelector('.loader').classList.add('done')},350)});
-setTimeout(function(){document.querySelector('.loader').classList.add('done')},4000);
+document.getElementById('maniText').innerHTML=document.getElementById('maniText').textContent.trim().split(/\s+/).map(w=>'<span class="w">'+w+'</span>').join(' ');
+document.getElementById('svcDesc').textContent='Found on Google, trusted in seconds — the site your customers check before they call.';
 </script>
+<script src="frontend/js/halden.js?v=1"></script>
 </body>
 </html>
