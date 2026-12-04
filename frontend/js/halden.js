@@ -41,7 +41,7 @@ if(stack){
 
 // reveals
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.16});
-$$('.rv,.gbar').forEach(el=>io.observe(el));
+$$('.rv,.gbar,.head-row').forEach(el=>io.observe(el));
 
 // custom cursor (fine pointers only)
 if(matchMedia('(pointer:fine)').matches){
@@ -75,6 +75,12 @@ function onScroll(){
     const ws=$$('.w',m), n=Math.floor(mp*ws.length);
     ws.forEach((w,i)=>w.classList.toggle('on',i<n));
   }
+  // gentle parallax on work covers + manifesto photo (transform only)
+  $$('[data-plx]').forEach(el=>{
+    const r=el.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    const off=(r.top+r.height/2-innerHeight/2)*parseFloat(el.dataset.plx);
+    el.style.transform=`translateY(${off.toFixed(1)}px)`;
+  });
   // services step from sticky scroll distance
   const svc=$('.svc');
   if(svc){
