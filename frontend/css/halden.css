@@ -35,11 +35,8 @@ nav.pill a{color:#fff;font-size:max(13px,.85vw)}
 .hero-intro{width:min(30vw,430px);font-size:max(17px,1.25vw);line-height:1.35;letter-spacing:-.02em}
 .hero-mid{flex:1;display:flex;align-items:center;justify-content:flex-end;position:relative;padding-right:6vw}
 .stack{position:relative;width:min(46vw,720px);height:min(56vh,600px);cursor:pointer}
-.stack figure{position:absolute;top:0;width:58%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(8,7,8,.22);transition:transform .7s cubic-bezier(.8,0,.2,1),opacity .7s;will-change:transform}
-.stack figure:nth-child(1){transform:rotate(-7deg) translate(-46%,2%) scale(.92)}
-.stack figure:nth-child(2){transform:rotate(-2deg) translate(-16%,0) scale(.96)}
-.stack figure:nth-child(3){transform:rotate(3deg) translate(14%,1%) scale(.98)}
-.stack figure:nth-child(4){transform:rotate(7deg) translate(42%,3%) scale(.94)}
+.stack figure{position:absolute;top:0;width:58%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(8,7,8,.22)}
+
 .hero-copy{position:absolute;right:0;top:50%;font-size:max(12px,.9vw);color:var(--muted)}
 .giant{font-size:25vw;line-height:.82;letter-spacing:-.55vw;font-weight:600;white-space:nowrap;transform:translateY(18%);user-select:none}
 .giant sup{font-size:.18em;letter-spacing:0}
@@ -260,3 +257,7 @@ html:not(.gsap-on) .reel-space{display:block}
  .hero-copy{bottom:29vh;right:7vw;font-size:19px}
  .hero .giant{font-size:23vw;transform:translateY(10%)}
 }
+
+/* v7.1 */
+.giant sup{display:inline-block;transform:translateY(-260%);font-size:.13em}
+.hero .giant sup{transform:translateY(-260%)}

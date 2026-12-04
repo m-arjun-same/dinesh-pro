@@ -87,10 +87,10 @@ if(!window.gsap||reduced){
 
   // hero intro: overlay words sweep, then stack flies in, intro + giant rise
   const tl=gsap.timeline({defaults:{ease:'power3.out'}});
-  tl.from('.hero-intro',{y:40,opacity:0,duration:.9},.15)
-    .from('.stack figure',{y:120,opacity:0,rotation:14,stagger:.13,duration:1.05,ease:'power4.out'},'-=.5')
-    .from('.hero .giant',{y:120,duration:1.1,ease:'power4.out'},'-=.8')
-    .from('.scroll-cue',{opacity:0,duration:.5},'-=.3');
+  tl.from('.hero-intro',{y:26,opacity:0,duration:.6},.05)
+    .from('.stack figure',{y:70,opacity:0,rotation:10,stagger:.09,duration:.75,ease:'power3.out'},'-=.55')
+    .from('.hero .giant',{y:56,duration:.8,ease:'power3.out'},'-=.55')
+    .to({},{duration:.01});
   animateStack();
   gsap.to('.scroll-cue',{y:8,repeat:-1,yoyo:true,duration:.9,ease:'sine.inOut'});
   // hero parallax on scroll
