@@ -218,3 +218,11 @@ html:not(.gsap-on) .reel-space{display:block}
 .scroll-cue{position:absolute;left:5vw;bottom:16vh;z-index:2;color:var(--muted);font-size:max(12px,.85vw);display:flex;align-items:center;gap:.6em}
 .scroll-cue b{font-weight:400;color:var(--accent)}
 .mani-text .w{color:#bcc6cf}
+
+/* v5 fixes */
+.intro{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2vh}
+.intro p{font-size:6vw;line-height:1.02;letter-spacing:-.2vw;font-weight:500}
+.intro small{color:var(--muted)}
+.reel-sticky{padding-inline:5vw}
+.svc{margin-bottom:-4vw}
+@media(max-width:760px){.intro p{font-size:11vw}}

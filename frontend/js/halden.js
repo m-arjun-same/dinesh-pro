@@ -6,10 +6,10 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SERVICES=[
  ['Business Websites','Found on Google, trusted in seconds — the site your customers check before they call.'],
  ['Brand & Identity','A look and a voice that stay the same everywhere your business shows up.'],
- ['3D & Animated Sites','Cinematic pages nobody forgets — motion, depth and light, built in code.'],
+ ['Websites & Products','Designed, engineered and verified live — not a template with your name pasted in.'],
+ ['Motion & 3D','Cinematic pages nobody forgets — motion, depth and light, built in code.'],
  ['Online Stores','Bought from without friction — clear products, easy checkout, no dead ends.'],
- ['AI Assistants','Working while you sleep — answers, bookings and follow-ups handled for you.'],
- ['Care & Growth','Updates, fixes and improvements after launch. One call away, not a ticket queue.']
+ ['AI Assistants','Working while you sleep — answers, bookings and follow-ups handled for you.']
 ];
 let curSvc=-1;
 function setService(i){
@@ -85,7 +85,11 @@ if(!window.gsap||reduced){
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const t=$(a.getAttribute('href')); if(t&&lenis){e.preventDefault(); lenis.scrollTo(t,{offset:0,duration:1.4});} }));
 
   // hero intro: overlay words sweep, then stack flies in, intro + giant rise
-  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  if(lenis) lenis.stop();
+  const tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:()=>{ if(lenis) lenis.start(); }});
+  tl.from('.intro p',{yPercent:60,opacity:0,duration:.8,ease:'power4.out'})
+    .from('.intro small',{opacity:0,y:14,duration:.5},'-=.4')
+    .to('.intro',{yPercent:-100,duration:.85,ease:'power4.inOut',delay:.55});
   tl.from('.hero-intro',{y:40,opacity:0,duration:.9},.15)
     .from('.stack figure',{y:120,opacity:0,rotation:14,stagger:.13,duration:1.05,ease:'power4.out'},'-=.5')
     .from('.hero .giant',{yPercent:46,duration:1.1,ease:'power4.out'},'-=.8')
@@ -103,12 +107,12 @@ if(!window.gsap||reduced){
   $$('.rv').forEach(el=>{ gsap.fromTo(el,{y:44,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}); });
 
   // reel pin: words split, panel grows to full-bleed
-  const reelTl=gsap.timeline({scrollTrigger:{trigger:'.reel',start:'top top',end:'+=110%',scrub:.6,pin:true}});
+  const reelTl=gsap.timeline({scrollTrigger:{trigger:'.reel',start:'top top',end:'+=110%',scrub:.6,pin:'.reel-sticky',anticipatePin:1}});
   reelTl.to('.reel-words .w:nth-child(1)',{xPercent:-46,duration:1},0)
         .to('.reel-words .w:nth-child(2)',{xPercent:-14,duration:1},0)
         .to('.reel-words .w:nth-child(3)',{xPercent:16,duration:1},0)
         .to('.reel-words .w:nth-child(4)',{xPercent:48,duration:1},0)
-        .fromTo('.reel-video',{width:'56%',borderRadius:24},{width:'100%',borderRadius:0,duration:1,ease:'power2.inOut'},0)
+        .fromTo('.reel-video',{width:'56%',borderRadius:24},{width:'111.2%',x:'-5.6%',borderRadius:0,duration:1,ease:'power2.inOut'},0)
         .fromTo('.reel-video img',{scale:1.18},{scale:1,duration:1},0)
         .fromTo('.reel-video figcaption',{opacity:0,y:20},{opacity:1,y:0,duration:.4},.65);
 
@@ -121,8 +125,8 @@ if(!window.gsap||reduced){
   // work + journal: clip reveal, inner image settles
   $$('.work-card,.jcard').forEach((card,i)=>{
     const fig=$('figure',card), img=$('img',card);
-    gsap.fromTo(fig,{clipPath:'inset(12% 6% 12% 6% round 18px)',opacity:0},{clipPath:'inset(0% 0% 0% 0% round 18px)',opacity:1,duration:1,delay:(i%2)*.1,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 88%'}});
-    if(img) gsap.fromTo(img,{scale:1.18},{scale:1,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 88%'}});
+    gsap.fromTo(fig,{clipPath:'inset(24% 10% 24% 10% round 18px)',opacity:0,y:50},{clipPath:'inset(0% 0% 0% 0% round 18px)',opacity:1,y:0,duration:1.25,delay:(i%2)*.12,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 90%'}});
+    if(img) gsap.fromTo(img,{scale:1.28},{scale:1,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 88%'}});
   });
   // clients: cells rise in stagger
   gsap.from('.client',{y:54,opacity:0,stagger:.07,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.clients-grid',start:'top 85%'}});
