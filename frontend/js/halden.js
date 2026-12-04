@@ -38,10 +38,10 @@ if(stack){
   stack.addEventListener('click',()=>{order.push(order.shift());paintStack();animateStack();});
   stack.addEventListener('mousemove',e=>{
     const r=stack.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    if(window.gsap) gsap.to(stack,{rotationY:x*7,rotationX:-y*7,transformPerspective:900,duration:.5});
+    if(window.gsap) gsap.to(stack,{rotationY:x*5,rotationX:-y*5,transformPerspective:900,yPercent:-52,duration:.5});
     else stack.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;
   });
-  stack.addEventListener('mouseleave',()=>{ if(window.gsap) gsap.to(stack,{rotationX:0,rotationY:0,duration:.6}); else stack.style.transform=''; });
+  stack.addEventListener('mouseleave',()=>{ if(window.gsap) gsap.to(stack,{rotationX:0,rotationY:0,yPercent:-52,duration:.6}); });
   setInterval(()=>{ if(!document.hidden){order.push(order.shift());paintStack();animateStack();} },4600);
 }
 function animateStack(){
@@ -52,7 +52,7 @@ function animateStack(){
 // ---- custom cursor, lerped ----
 const cur=$('.cursor'); let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-(function loop(){ cx+=(mx-cx)*.18; cy+=(my-cy)*.18; if(cur){cur.style.left=cx+'px';cur.style.top=cy+'px';} requestAnimationFrame(loop); })();
+(function loop(){ if(!matchMedia('(pointer:fine)').matches) return; cx+=(mx-cx)*.18; cy+=(my-cy)*.18; if(cur){cur.style.left=cx+'px';cur.style.top=cy+'px';} requestAnimationFrame(loop); })();
 $$('[data-cursor]').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cur.textContent=el.dataset.cursor;cur.classList.add('big');});
   el.addEventListener('mouseleave',()=>{cur.textContent='';cur.classList.remove('big');});
@@ -82,7 +82,7 @@ if(!window.gsap||reduced){
   gsap.registerPlugin(ScrollTrigger);
   // Lenis smooth scroll on the GSAP ticker
   let lenis=null;
-  if(window.Lenis){ lenis=new Lenis({lerp:.09,smoothWheel:true}); lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0); }
+  if(window.Lenis&&matchMedia('(pointer:fine)').matches){ lenis=new Lenis({lerp:.09,smoothWheel:true}); lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0); }
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const t=$(a.getAttribute('href')); if(t&&lenis){e.preventDefault(); lenis.scrollTo(t,{offset:0,duration:1.4});} }));
 
   // hero intro: overlay words sweep, then stack flies in, intro + giant rise
@@ -93,14 +93,13 @@ if(!window.gsap||reduced){
     .to('.intro',{yPercent:-100,duration:.85,ease:'power4.inOut',delay:.55});
   tl.from('.hero-intro',{y:40,opacity:0,duration:.9},.15)
     .from('.stack figure',{y:120,opacity:0,rotation:14,stagger:.13,duration:1.05,ease:'power4.out'},'-=.5')
-    .from('.hero .giant',{yPercent:46,duration:1.1,ease:'power4.out'},'-=.8')
+    .from('.hero .giant',{y:120,duration:1.1,ease:'power4.out'},'-=.8')
     .from('header',{y:-30,opacity:0,duration:.7},'-=.7')
     .from('.scroll-cue',{opacity:0,duration:.5},'-=.3');
   animateStack();
   gsap.to('.scroll-cue',{y:8,repeat:-1,yoyo:true,duration:.9,ease:'sine.inOut'});
   // hero parallax on scroll
-  gsap.to('.stack',{yPercent:-8,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.hero .giant',{yPercent:8,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  /* hero scrubs removed in v6 — they fought the centred stack and cost scroll frames */
 
   // heading mask reveals
   $$('.h2,.cta-h').forEach(h=>{ gsap.from(h,{yPercent:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 86%'}}); });

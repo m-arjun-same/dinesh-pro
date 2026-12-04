@@ -226,3 +226,19 @@ html:not(.gsap-on) .reel-space{display:block}
 .reel-sticky{padding-inline:5vw}
 .svc{margin-bottom:-4vw}
 @media(max-width:760px){.intro p{font-size:11vw}}
+
+/* v6: hero recomposition + lag fixes */
+.blob{animation:none!important}
+.hero{height:100svh;min-height:640px;display:block;padding-top:0}
+.hero-intro{position:absolute;top:17vh;left:5vw;width:min(30vw,430px);z-index:2}
+.hero-mid{position:absolute;inset:0;display:block;padding:0}
+.stack{position:absolute;right:9vw;top:47%;transform:translateY(-52%)}
+.hero-copy{position:absolute;right:2.2vw;top:47%;transform:translateY(-50%)}
+.hero .giant{position:absolute;left:5vw;bottom:0;transform:translateY(34%);line-height:.8;z-index:1}
+.scroll-cue{bottom:3vh;left:5vw}
+@media(max-width:760px){
+ .hero{min-height:100svh}
+ .hero-intro{top:13vh;width:82vw}
+ .stack{right:50%;top:52%}
+ .hero .giant{left:7vw}
+}
