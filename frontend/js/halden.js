@@ -67,6 +67,7 @@ function clock(){ const t=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/
 clock(); setInterval(clock,30000);
 
 if(!window.gsap||reduced){
+  const iv=$('.intro'); if(iv) iv.style.display='none';
   // fallback: simple reveals, scroll-driven pins via CSS sticky
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.18});
   $$('.rv,.mask-line,.gbar').forEach(el=>io.observe(el));
