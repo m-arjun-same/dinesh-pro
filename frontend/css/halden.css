@@ -265,3 +265,6 @@ html:not(.gsap-on) .reel-space{display:block}
 /* v7.2 */
 .hero .giant{transform:translateY(7%)}
 @media(max-width:760px){.hero-copy{bottom:13vh}.hero .giant{transform:translateY(4%)}}
+
+/* v7.3 mobile giant: fit inside the screen like the reference */
+@media(max-width:760px){.hero .giant{font-size:21vw;transform:none;bottom:1vh}}
