@@ -92,7 +92,6 @@ if(!window.gsap||reduced){
     .from('.hero .giant',{y:56,duration:.8,ease:'power3.out'},'-=.55')
     .to({},{duration:.01});
   animateStack();
-  gsap.to('.scroll-cue',{y:8,repeat:-1,yoyo:true,duration:.9,ease:'sine.inOut'});
   // hero parallax on scroll
   /* hero scrubs removed in v6 — they fought the centred stack and cost scroll frames */
 

@@ -261,3 +261,7 @@ html:not(.gsap-on) .reel-space{display:block}
 /* v7.1 */
 .giant sup{display:inline-block;transform:translateY(-260%);font-size:.13em}
 .hero .giant sup{transform:translateY(-260%)}
+
+/* v7.2 */
+.hero .giant{transform:translateY(7%)}
+@media(max-width:760px){.hero-copy{bottom:13vh}.hero .giant{transform:translateY(4%)}}
