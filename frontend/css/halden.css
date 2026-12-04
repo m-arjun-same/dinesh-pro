@@ -270,3 +270,9 @@ html:not(.gsap-on) .reel-space{display:block}
 @media(max-width:760px){.hero .giant{font-size:21vw;transform:none;bottom:1vh}}
 
 .stack figure{background:#d7e3ee}.stack figure img{font-size:0;color:transparent}
+
+/* v8: native-scroll motion */
+.stack figure{transition:transform .7s cubic-bezier(.8,0,.2,1)}
+.svc-space{height:42vh}
+.reel-video{transition:none}
+.svc-img img{transition:opacity .5s,transform .5s}

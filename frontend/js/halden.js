@@ -1,8 +1,8 @@
-// Halden motion system for dinesh-pro landing — own code, GSAP + Lenis driven
+// Halden motion for dinesh-pro landing — v8: native scroll only.
+// No Lenis, no GSAP pinning: CSS sticky pins + one light scroll handler.
+// Scroll can never jump, lock or lag behind an animation engine.
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---- services data / switching (used by pin + fallback) ----
 const SERVICES=[
  ['Business Websites','Found on Google, trusted in seconds — the site your customers check before they call.'],
  ['Brand & Identity','A look and a voice that stay the same everywhere your business shows up.'],
@@ -15,123 +15,76 @@ let curSvc=-1;
 function setService(i){
   if(i===curSvc||i<0||i>5) return; curSvc=i;
   $$('.svc-img img').forEach((im,j)=>im.classList.toggle('on',j===i));
-  const n=$('#svcName'),d=$('#svcDesc'),c=$('#svcCount');
-  if(window.gsap&&n){gsap.fromTo([n,d],{y:26,opacity:0},{y:0,opacity:1,duration:.55,ease:'power3.out',stagger:.06});}
-  c.textContent=String(i+1).padStart(2,'0')+' / 06'; n.textContent=SERVICES[i][0]; d.textContent=SERVICES[i][1];
+  $('#svcCount').textContent=String(i+1).padStart(2,'0')+' / 06';
+  $('#svcName').textContent=SERVICES[i][0];
+  $('#svcDesc').textContent=SERVICES[i][1];
+  const side=$('.svc-side'); if(side){ side.animate([{opacity:.25,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.8,0,.2,1)'}); }
 }
 setService(0);
 
-// ---- hero stack paint / cycle ----
+// hero deck: cycle + tilt (transform only, no scroll involvement)
 const stack=$('.stack'); let order=[0,1,2,3];
 function paintStack(){
   if(!stack) return;
+  const rots=[-5,-1.5,2,4.5], ox=[-4,-1.5,2,0], oy=[-5,-6,-3,0];
   $$('figure',stack).forEach((f,i)=>{
-    const p=order.indexOf(i), rots=[-5,-1.5,2,4.5], ox=[-4,-1.5,2,0], oy=[-5,-6,-3,0];
-    f.style.left='0';
-    f.dataset.rot=rots[p]; f.dataset.ox=ox[p]; f.dataset.oy=oy[p];
-    if(!window.gsap) f.style.transform=`translate(${ox[p]}%,${oy[p]}%) rotate(${rots[p]}deg)`;
+    const p=order.indexOf(i);
+    f.style.transform=`translate(${ox[p]}%,${oy[p]}%) rotate(${rots[p]}deg)`;
     f.style.zIndex=p+1;
   });
 }
 paintStack();
 if(stack){
-  stack.addEventListener('click',()=>{order.push(order.shift());paintStack();animateStack();});
-  stack.addEventListener('mousemove',e=>{
-    const r=stack.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    if(window.gsap) gsap.to(stack,{rotationY:x*5,rotationX:-y*5,transformPerspective:900,yPercent:-52,duration:.5});
-    else stack.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;
+  stack.addEventListener('click',()=>{order.push(order.shift());paintStack();});
+  setInterval(()=>{ if(!document.hidden){order.push(order.shift());paintStack();} },4600);
+}
+
+// reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.16});
+$$('.rv,.gbar').forEach(el=>io.observe(el));
+
+// custom cursor (fine pointers only)
+if(matchMedia('(pointer:fine)').matches){
+  const cur=$('.cursor'); let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function loop(){ cx+=(mx-cx)*.2; cy+=(my-cy)*.2; if(cur){cur.style.left=cx+'px';cur.style.top=cy+'px';} requestAnimationFrame(loop); })();
+  $$('[data-cursor]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.textContent=el.dataset.cursor;cur.classList.add('big');});
+    el.addEventListener('mouseleave',()=>{cur.textContent='';cur.classList.remove('big');});
   });
-  stack.addEventListener('mouseleave',()=>{ if(window.gsap) gsap.to(stack,{rotationX:0,rotationY:0,yPercent:-52,duration:.6}); });
-  setInterval(()=>{ if(!document.hidden){order.push(order.shift());paintStack();animateStack();} },4600);
+} else { const c=$('.cursor'); if(c) c.style.display='none'; }
+
+// one passive scroll handler: header, reel growth, manifesto words, services step
+let lastY=0, ticking=false; const head=$('header');
+function onScroll(){
+  ticking=false;
+  const y=scrollY;
+  head.classList.toggle('hide',y>140&&y>lastY); lastY=y;
+  // reel: panel grows while its sticky stage is in view
+  const reel=$('.reel'), rv=$('.reel-video');
+  if(reel&&rv){
+    const total=reel.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-reel.getBoundingClientRect().top/Math.max(1,total)));
+    rv.style.width=(56+p*55.6)+'%'; rv.style.marginLeft=(-p*5.6)+'%'; rv.style.borderRadius=(24*(1-p))+'px';
+    const ws=$$('.reel-words .w');
+    ws.forEach((w,i)=>{ w.style.transform=`translateX(${(i-1.5)*p*3.4}vw)`; });
+  }
+  // manifesto word reveal
+  const m=$('.mani-text');
+  if(m){
+    const mr=m.getBoundingClientRect(), mp=Math.min(1,Math.max(0,(innerHeight*.85-mr.top)/(mr.height+innerHeight*.35)));
+    const ws=$$('.w',m), n=Math.floor(mp*ws.length);
+    ws.forEach((w,i)=>w.classList.toggle('on',i<n));
+  }
+  // services step from sticky scroll distance
+  const svc=$('.svc');
+  if(svc){
+    const total=svc.offsetHeight-innerHeight, sp=Math.min(.999,Math.max(0,-svc.getBoundingClientRect().top/Math.max(1,total)));
+    setService(Math.floor(sp*6));
+  }
 }
-function animateStack(){
-  if(!window.gsap||!stack) return;
-  $$('figure',stack).forEach(f=>gsap.to(f,{rotation:parseFloat(f.dataset.rot||0),xPercent:parseFloat(f.dataset.ox||0),yPercent:parseFloat(f.dataset.oy||0),duration:.7,ease:'power3.out'}));
-}
+addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } },{passive:true});
+onScroll();
 
-// ---- custom cursor, lerped ----
-const cur=$('.cursor'); let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-(function loop(){ if(!matchMedia('(pointer:fine)').matches) return; cx+=(mx-cx)*.18; cy+=(my-cy)*.18; if(cur){cur.style.left=cx+'px';cur.style.top=cy+'px';} requestAnimationFrame(loop); })();
-$$('[data-cursor]').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cur.textContent=el.dataset.cursor;cur.classList.add('big');});
-  el.addEventListener('mouseleave',()=>{cur.textContent='';cur.classList.remove('big');});
-});
-
-// ---- header hide ----
-let lastY=0; const head=$('header');
-addEventListener('scroll',()=>{const y=scrollY; head.classList.toggle('hide',y>140&&y>lastY); lastY=y;},{passive:true});
-
-// ---- footer clock ----
+// footer clock
 function clock(){ const t=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'}); const el=$('#hydClock'); if(el) el.textContent='Hyderabad '+t; }
 clock(); setInterval(clock,30000);
-
-if(!window.gsap||reduced){
-  const iv=$('.intro'); if(iv) iv.style.display='none';
-  // fallback: simple reveals, scroll-driven pins via CSS sticky
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.18});
-  $$('.rv,.mask-line,.gbar').forEach(el=>io.observe(el));
-  addEventListener('scroll',()=>{
-    const m=$('.mani-text'); if(m){ const mr=m.getBoundingClientRect(),mp=Math.min(1,Math.max(0,(innerHeight*.85-mr.top)/(mr.height+innerHeight*.3))); const ws=$$('.w',m); const n=Math.floor(mp*ws.length); ws.forEach((w,i)=>w.classList.toggle('on',i<n)); }
-    const svc=$('.svc'); if(svc){ const sr=svc.getBoundingClientRect(),st=svc.offsetHeight-innerHeight; const sp=Math.min(.999,Math.max(0,-sr.top/Math.max(1,st))); setService(Math.floor(sp*SERVICES.length)); }
-    const reel=$('.reel'),rv2=$('.reel-video');
-    if(reel&&rv2){ const r=reel.getBoundingClientRect(),total=reel.offsetHeight-innerHeight; const p=Math.min(1,Math.max(0,-r.top/Math.max(1,total))); rv2.style.width=(56+p*44)+'%'; }
-  },{passive:true});
-}else{
-  document.documentElement.classList.add('gsap-on');
-  gsap.registerPlugin(ScrollTrigger);
-  // Lenis smooth scroll on the GSAP ticker
-  let lenis=null;
-  if(window.Lenis&&matchMedia('(pointer:fine)').matches){ lenis=new Lenis({lerp:.09,smoothWheel:true}); lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0); }
-  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const t=$(a.getAttribute('href')); if(t&&lenis){e.preventDefault(); lenis.scrollTo(t,{offset:0,duration:1.4});} }));
-
-  // hero intro: overlay words sweep, then stack flies in, intro + giant rise
-  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
-  tl.from('.hero-intro',{y:26,opacity:0,duration:.6},.05)
-    .from('.stack figure',{y:70,opacity:0,rotation:10,stagger:.09,duration:.75,ease:'power3.out'},'-=.55')
-    .from('.hero .giant',{y:56,duration:.8,ease:'power3.out'},'-=.55')
-    .to({},{duration:.01});
-  animateStack();
-  // hero parallax on scroll
-  /* hero scrubs removed in v6 — they fought the centred stack and cost scroll frames */
-
-  // heading mask reveals
-  $$('.h2,.cta-h').forEach(h=>{ gsap.from(h,{yPercent:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 86%'}}); });
-  // generic reveals with stagger groups
-  $$('.rv').forEach(el=>{ gsap.fromTo(el,{y:44,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}); });
-
-  // reel pin: words split, panel grows to full-bleed
-  const reelTl=gsap.timeline({scrollTrigger:{trigger:'.reel',start:'top top',end:'+=110%',scrub:.6,pin:'.reel-sticky',anticipatePin:1}});
-  reelTl.to('.reel-words .w:nth-child(1)',{xPercent:-46,duration:1},0)
-        .to('.reel-words .w:nth-child(2)',{xPercent:-14,duration:1},0)
-        .to('.reel-words .w:nth-child(3)',{xPercent:16,duration:1},0)
-        .to('.reel-words .w:nth-child(4)',{xPercent:48,duration:1},0)
-        .fromTo('.reel-video',{width:'56%',borderRadius:24},{width:'111.2%',x:'-5.6%',borderRadius:0,duration:1,ease:'power2.inOut'},0)
-        .fromTo('.reel-video img',{scale:1.18},{scale:1,duration:1},0)
-        .fromTo('.reel-video figcaption',{opacity:0,y:20},{opacity:1,y:0,duration:.4},.65);
-
-  // manifesto: word-by-word colour scrub + photo parallax
-  const ws=$$('.mani-text .w');
-  if(ws.length) gsap.to(ws,{color:'#080708',stagger:.06,ease:'none',scrollTrigger:{trigger:'.mani-text',start:'top 78%',end:'bottom 45%',scrub:.4}});
-  gsap.fromTo('.mani-photo img',{yPercent:-8,scale:1.12},{yPercent:8,scale:1.12,ease:'none',scrollTrigger:{trigger:'.mani-photo',start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.from('.stat',{y:36,opacity:0,stagger:.08,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 85%'}});
-
-  // work + journal: clip reveal, inner image settles
-  $$('.work-card,.jcard').forEach((card,i)=>{
-    const fig=$('figure',card), img=$('img',card);
-    gsap.fromTo(fig,{clipPath:'inset(24% 10% 24% 10% round 18px)',opacity:0,y:50},{clipPath:'inset(0% 0% 0% 0% round 18px)',opacity:1,y:0,duration:1.25,delay:(i%2)*.12,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 90%'}});
-    if(img) gsap.fromTo(img,{scale:1.28},{scale:1,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 88%'}});
-  });
-  // clients: cells rise in stagger
-  gsap.from('.client',{y:54,opacity:0,stagger:.07,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.clients-grid',start:'top 85%'}});
-  // gantt bars grow with scrub
-  $$('.gbar').forEach((b,i)=>gsap.fromTo(b,{scaleX:0},{scaleX:1,duration:.6,ease:'power2.out',scrollTrigger:{trigger:'.gantt',start:'top 82%'},delay:i*.12}));
-  // services pin: 6 steps, image panel tilts mid-change
-  ScrollTrigger.create({trigger:'.svc',start:'top top',end:'+=260%',pin:'.svc-sticky',scrub:.5,
-    onUpdate:self=>{ const i=Math.min(5,Math.floor(self.progress*6)); if(i!==curSvc){ setService(i); gsap.fromTo('.svc-img',{rotation:-1.6},{rotation:0,duration:.6,ease:'power2.out'}); } }});
-  // quotes parallax
-  gsap.fromTo('.quote-feat figure img',{yPercent:-6,scale:1.1},{yPercent:6,scale:1.1,ease:'none',scrollTrigger:{trigger:'.quote-feat',start:'top bottom',end:'bottom top',scrub:true}});
-  // footer giant rises in
-  gsap.from('footer .giant',{yPercent:34,duration:1,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 92%'}});
-  addEventListener('load',()=>ScrollTrigger.refresh());
-}
